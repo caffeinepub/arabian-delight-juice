@@ -1,0 +1,237 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Cinzel:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 0.5rem;
+
+    /* Arabian Luxury Palette - Light */
+    --background: 0.12 0.01 60;
+    --foreground: 0.95 0.02 80;
+
+    --card: 0.16 0.015 55;
+    --card-foreground: 0.95 0.02 80;
+
+    --popover: 0.18 0.015 55;
+    --popover-foreground: 0.95 0.02 80;
+
+    /* Gold primary */
+    --primary: 0.72 0.12 75;
+    --primary-foreground: 0.10 0.01 60;
+
+    /* Deep maroon secondary */
+    --secondary: 0.28 0.08 15;
+    --secondary-foreground: 0.95 0.02 80;
+
+    --muted: 0.20 0.015 55;
+    --muted-foreground: 0.65 0.04 70;
+
+    /* Gold accent */
+    --accent: 0.72 0.12 75;
+    --accent-foreground: 0.10 0.01 60;
+
+    --destructive: 0.55 0.22 25;
+    --destructive-foreground: 0.95 0.02 80;
+
+    --border: 0.30 0.04 60;
+    --input: 0.22 0.02 55;
+    --ring: 0.72 0.12 75;
+
+    --chart-1: 0.72 0.12 75;
+    --chart-2: 0.55 0.15 25;
+    --chart-3: 0.45 0.10 200;
+    --chart-4: 0.65 0.18 140;
+    --chart-5: 0.60 0.20 50;
+
+    --sidebar: 0.14 0.01 60;
+    --sidebar-foreground: 0.95 0.02 80;
+    --sidebar-primary: 0.72 0.12 75;
+    --sidebar-primary-foreground: 0.10 0.01 60;
+    --sidebar-accent: 0.20 0.015 55;
+    --sidebar-accent-foreground: 0.95 0.02 80;
+    --sidebar-border: 0.30 0.04 60;
+    --sidebar-ring: 0.72 0.12 75;
+
+    /* Custom Arabian tokens */
+    --gold: 0.72 0.12 75;
+    --gold-light: 0.82 0.10 80;
+    --gold-dark: 0.55 0.14 70;
+    --maroon: 0.28 0.10 15;
+    --maroon-deep: 0.18 0.08 10;
+    --ivory: 0.95 0.02 85;
+    --near-black: 0.10 0.01 60;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', sans-serif;
+  }
+
+  h1, h2, h3 {
+    font-family: 'Playfair Display', serif;
+  }
+
+  .font-display {
+    font-family: 'Cinzel', serif;
+  }
+
+  .font-serif {
+    font-family: 'Playfair Display', serif;
+  }
+}
+
+@layer components {
+  /* Arabian geometric pattern */
+  .arabian-pattern {
+    background-image: 
+      repeating-linear-gradient(
+        45deg,
+        oklch(var(--gold) / 0.06) 0px,
+        oklch(var(--gold) / 0.06) 1px,
+        transparent 1px,
+        transparent 12px
+      ),
+      repeating-linear-gradient(
+        -45deg,
+        oklch(var(--gold) / 0.06) 0px,
+        oklch(var(--gold) / 0.06) 1px,
+        transparent 1px,
+        transparent 12px
+      );
+  }
+
+  .arabian-border {
+    border-image: linear-gradient(
+      90deg,
+      transparent,
+      oklch(var(--gold) / 0.8),
+      oklch(var(--gold)),
+      oklch(var(--gold) / 0.8),
+      transparent
+    ) 1;
+  }
+
+  .gold-shimmer {
+    background: linear-gradient(
+      135deg,
+      oklch(var(--gold-dark)) 0%,
+      oklch(var(--gold)) 40%,
+      oklch(var(--gold-light)) 60%,
+      oklch(var(--gold)) 100%
+    );
+    background-size: 200% 200%;
+    animation: shimmer 3s ease-in-out infinite;
+  }
+
+  .gold-text {
+    background: linear-gradient(
+      135deg,
+      oklch(var(--gold-dark)) 0%,
+      oklch(var(--gold)) 40%,
+      oklch(var(--gold-light)) 60%,
+      oklch(var(--gold)) 100%
+    );
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .card-luxury {
+    background: linear-gradient(
+      145deg,
+      oklch(var(--card)) 0%,
+      oklch(0.18 0.02 55) 100%
+    );
+    border: 1px solid oklch(var(--gold) / 0.25);
+    transition: all 0.3s ease;
+  }
+
+  .card-luxury:hover {
+    border-color: oklch(var(--gold) / 0.6);
+    box-shadow: 0 8px 32px oklch(var(--gold) / 0.15), 0 0 0 1px oklch(var(--gold) / 0.2);
+    transform: translateY(-2px);
+  }
+
+  .btn-gold {
+    background: linear-gradient(
+      135deg,
+      oklch(var(--gold-dark)) 0%,
+      oklch(var(--gold)) 50%,
+      oklch(var(--gold-light)) 100%
+    );
+    color: oklch(var(--near-black));
+    font-weight: 600;
+    transition: all 0.3s ease;
+  }
+
+  .btn-gold:hover {
+    box-shadow: 0 4px 20px oklch(var(--gold) / 0.5);
+    transform: translateY(-1px);
+  }
+
+  .section-divider {
+    height: 2px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      oklch(var(--gold) / 0.6),
+      oklch(var(--gold)),
+      oklch(var(--gold) / 0.6),
+      transparent
+    );
+  }
+
+  .ornament {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .ornament::before,
+  .ornament::after {
+    content: '✦';
+    color: oklch(var(--gold));
+    font-size: 0.75rem;
+    opacity: 0.8;
+  }
+}
+
+@layer utilities {
+  @keyframes shimmer {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-8px); }
+  }
+
+  @keyframes glow-pulse {
+    0%, 100% { box-shadow: 0 0 10px oklch(var(--gold) / 0.3); }
+    50% { box-shadow: 0 0 25px oklch(var(--gold) / 0.6), 0 0 50px oklch(var(--gold) / 0.2); }
+  }
+
+  @keyframes slide-in-right {
+    from { transform: translateX(100%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+  }
+
+  @keyframes fade-up {
+    from { transform: translateY(20px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+
+  .animate-shimmer { animation: shimmer 3s ease-in-out infinite; }
+  .animate-float { animation: float 3s ease-in-out infinite; }
+  .animate-glow { animation: glow-pulse 2s ease-in-out infinite; }
+  .animate-slide-in-right { animation: slide-in-right 0.3s ease-out; }
+  .animate-fade-up { animation: fade-up 0.5s ease-out; }
+}

@@ -1,0 +1,350 @@
+{
+  "kind": "coverage_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-28T07:19:34.361Z",
+  "sources": {
+    "buildRequest": true,
+    "implementationPlan": true
+  },
+  "requirements": {
+    "total": 16,
+    "implemented": 11,
+    "items": [
+      {
+        "id": "REQ-1",
+        "summary": "Apply an Arabian luxury premium visual theme throughout the entire site: deep jewel-toned palette (rich gold #C9A84C, deep maroon/burgundy, warm ivory/cream, and near-black backgrounds), ornate Arabic-inspired geometric pattern accents, elegant serif + stylized display typography, subtle shimmer/glow hover effects on cards, and a hero section featuring the restaurant name 'Arabian Delight Juice', the tagline 'Every Order in 15 Minutes', location 'Korutla, Telangana', rating '4.2 ⭐ (65 reviews)', price range '₹200–₹400', and service badges for Dine-in, Takeaway, and No-contact Delivery. The theme must be consistent across all pages and components.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/tailwind.config.js",
+          "frontend/src/index.css",
+          "frontend/src/components/Hero.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/tailwind.config.js",
+          "frontend/src/index.css",
+          "frontend/src/components/Hero.tsx"
+        ]
+      },
+      {
+        "id": "REQ-10",
+        "summary": "Implement a Loyalty Rewards system in the backend. Each user earns 1 loyalty point per ₹10 spent. Store per-user points in a stable HashMap keyed by Principal. Expose: getUserPoints(userId) as a query, addPoints(userId, amount) called internally after order placement, redeemPoints(userId, points) as an update that deducts points and returns a discount amount (1 point = ₹1 discount, minimum redemption 50 points).",
+        "status": "unknown",
+        "plannedFiles": [],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-11",
+        "summary": "Build a Loyalty Rewards page for authenticated users. Display the user's current points balance, equivalent rupee value, a progress bar toward the next redemption milestone (50 points), and a 'Redeem Points' button that applies points as a discount on the next order at checkout.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/LoyaltyRewardsPage.tsx",
+          "frontend/src/hooks/useUserPoints.ts",
+          "frontend/src/hooks/useRedeemPoints.ts"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/LoyaltyRewardsPage.tsx"
+        ]
+      },
+      {
+        "id": "REQ-12",
+        "summary": "Build a Table Reservation system. In the backend, store reservations with: reservationId (Text), userId (Principal), date (Text), time (Text), partySize (Nat), name (Text), phone (Text), and status (Text: 'Pending' | 'Confirmed' | 'Cancelled'). Expose: makeReservation(data) as an update, getReservationsByUser(userId) as a query, and cancelReservation(reservationId) as an update.",
+        "status": "unknown",
+        "plannedFiles": [],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-13",
+        "summary": "Create a Table Reservation page for authenticated users with a form collecting: name, phone number, date (date picker), time slot (dropdown with 30-min slots from 11:00 AM to 10:00 PM), and party size (1–20). On submission, show a confirmation with reservation ID and details. Below the form, show the user's existing reservations with status and a 'Cancel' option for Pending/Confirmed ones.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/TableReservationPage.tsx",
+          "frontend/src/hooks/useMakeReservation.ts",
+          "frontend/src/hooks/useReservationsByUser.ts",
+          "frontend/src/hooks/useCancelReservation.ts"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/TableReservationPage.tsx"
+        ]
+      },
+      {
+        "id": "REQ-14",
+        "summary": "Create a Special Offers section on the home page and a dedicated Offers page. Hardcode at least 4 promotional offers in the frontend, for example: '20% off on all Kunafa items', 'Free Falooda on orders above ₹500', 'Buy 2 Milkshakes Get 1 Free', and 'Happy Hours: 11 AM–1 PM — 15% off on all Juices'. Display each offer as a visually distinct card with offer title, description, validity note, and a 'Grab Offer' button that pre-filters the menu to the relevant category.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/SpecialOffers.tsx",
+          "frontend/src/pages/OffersPage.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/SpecialOffers.tsx",
+          "frontend/src/pages/OffersPage.tsx"
+        ]
+      },
+      {
+        "id": "REQ-15",
+        "summary": "Add a footer with: Instagram links to @arabiandelightjuice and @rahil_yafai_muzammil, business location (Korutla, Telangana, India), opening hours (Opens 11 AM), service options (Dine-in, Takeaway, No-contact Delivery), and the tagline 'Every Order in 15 Minutes'. Include quick navigation links to all main sections.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/Footer.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/Footer.tsx"
+        ]
+      },
+      {
+        "id": "REQ-16",
+        "summary": "Render all generated menu food photos and decorative images as static assets from frontend/public/assets/generated. Display the hero background image, logo emblem, and per-category food photos in the menu cards. Use the exact generated filenames provided in imageRequirements.",
+        "status": "missing",
+        "plannedFiles": [
+          "frontend/src/routes/__root.tsx",
+          "frontend/src/routes/index.tsx",
+          "frontend/src/routes/menu.tsx",
+          "frontend/src/routes/offers.tsx",
+          "frontend/src/routes/order-tracking.tsx",
+          "frontend/src/routes/loyalty-rewards.tsx",
+          "frontend/src/routes/table-reservation.tsx",
+          "frontend/src/routes/checkout.tsx",
+          "frontend/src/routes/order-success.tsx"
+        ],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-2",
+        "summary": "Build a sticky top navigation bar with the restaurant logo/name, navigation links to Home, Menu, Special Offers, Order Tracking, Loyalty Rewards, Table Reservation, and a persistent cart icon with item count badge. On mobile, collapse navigation into a hamburger menu.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/Navbar.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/Navbar.tsx"
+        ]
+      },
+      {
+        "id": "REQ-3",
+        "summary": "Create a full interactive menu page displaying all 136+ items organized into the following named categories with category tabs/filters: Fresh Juices, Ice Creams, Milk Shakes, Mojito Mocktails, Special Milkshakes, Special Kunafa Treats, Falooda, Brownies, Specials, Fruit Salads, Veg Starters, Veg Chinese Main, Non-Veg Starters, Non-Veg Chinese. Each menu item card must display: item name, item number (e.g. 001), price in ₹, a generated food photo image, and an 'Add to Cart' button. Add-on options ('+₹30 With Ice Cream', '+₹30 With Dry Fruits', '+₹40 Extra Malai') must appear as selectable add-ons on applicable items (juices, milkshakes). Include all items and prices exactly as provided.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/MenuPage.tsx",
+          "frontend/src/components/MenuItemCard.tsx",
+          "frontend/src/hooks/useMenuItems.ts",
+          "frontend/src/utils/menuImages.ts"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/MenuPage.tsx",
+          "frontend/src/components/MenuItemCard.tsx",
+          "frontend/src/utils/menuImages.ts"
+        ]
+      },
+      {
+        "id": "REQ-4",
+        "summary": "Store the complete menu catalog in the Motoko backend as stable data. Each menu item must have: id (Text), name (Text), category (Text), price (Nat), itemNumber (Text), and addOns ([{name: Text; extraPrice: Nat}]). Expose query methods: getMenuItems() returning all items, getMenuItemsByCategory(category: Text) returning filtered items.",
+        "status": "unknown",
+        "plannedFiles": [],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-5",
+        "summary": "Implement a frontend shopping cart system using React state/context. Users can add items to cart, adjust quantities, remove items, and view add-on selections. A slide-out cart drawer shows all cart items, per-item subtotals, and total amount in ₹. Cart persists in localStorage across page refreshes.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/contexts/CartContext.tsx",
+          "frontend/src/components/CartDrawer.tsx",
+          "frontend/src/App.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/contexts/CartContext.tsx",
+          "frontend/src/components/CartDrawer.tsx",
+          "frontend/src/App.tsx"
+        ]
+      },
+      {
+        "id": "REQ-6",
+        "summary": "Implement user authentication (sign up and log in) using Internet Identity. Display a 'Sign In' button in the navbar. When authenticated, show the user's principal-derived display name and a 'Sign Out' option. Gate order placement, order tracking, loyalty rewards, and table reservation behind authentication.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/ProfileSetupModal.tsx",
+          "frontend/src/hooks/useGetCallerUserProfile.ts",
+          "frontend/src/hooks/useSaveCallerUserProfile.ts"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/ProfileSetupModal.tsx"
+        ]
+      },
+      {
+        "id": "REQ-7",
+        "summary": "Integrate Razorpay for payment. On checkout from the cart, authenticated users proceed to a checkout summary page showing order items, total amount, and a 'Pay with Razorpay' button. Use the Razorpay JavaScript SDK (loaded via script tag) to open the payment modal. On successful payment callback, create an order record in the backend. Display a success confirmation with an order ID.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/public/index.html",
+          "frontend/src/pages/CheckoutPage.tsx",
+          "frontend/src/pages/OrderSuccessPage.tsx",
+          "frontend/src/hooks/usePlaceOrder.ts"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/CheckoutPage.tsx",
+          "frontend/src/pages/OrderSuccessPage.tsx"
+        ]
+      },
+      {
+        "id": "REQ-8",
+        "summary": "Build an order management system in the Motoko backend. Each order record must store: orderId (Text), userId (Principal), items ([{itemId: Text; name: Text; qty: Nat; price: Nat}]), totalAmount (Nat), status (Text: 'Confirmed' | 'Preparing' | 'Ready' | 'Delivered'), createdAt (Int), and tableNumber (optional ?Text). Expose: placeOrder(order data) as an update call, getOrdersByUser(userId: Principal) as a query, and updateOrderStatus(orderId, status) as an admin update call.",
+        "status": "unknown",
+        "plannedFiles": [],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-9",
+        "summary": "Create an Order Tracking page for authenticated users. Display a list of their past and current orders with: order ID, date/time, items ordered, total amount, and a visual status stepper showing stages: Confirmed → Preparing → Ready → Delivered. The current status is highlighted on the stepper.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/OrderTrackingPage.tsx",
+          "frontend/src/components/OrderStatusStepper.tsx",
+          "frontend/src/hooks/useOrdersByUser.ts"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/OrderTrackingPage.tsx",
+          "frontend/src/components/OrderStatusStepper.tsx"
+        ]
+      }
+    ]
+  },
+  "changedFiles": [
+    "backend/authorization/MixinAuthorization.mo",
+    "backend/authorization/access-control.mo",
+    "backend/blob-storage/Mixin.mo",
+    "backend/blob-storage/Storage.mo",
+    "backend/http-outcalls/outcall.mo",
+    "backend/main.mo",
+    "backend/stripe/stripe.mo",
+    "build-request.json",
+    "build-template/Dockerfile",
+    "build-template/LICENSE",
+    "build-template/README.md",
+    "build-template/deploy.sh",
+    "build-template/icp.yaml",
+    "build-template/package.json",
+    "build-template/pnpm-lock.yaml",
+    "build-template/pnpm-workspace.yaml",
+    "build-template/scripts/prune-unused-images.js",
+    "build-template/scripts/resize-images.js",
+    "build-template/src/backend/canister.yaml",
+    "build-template/src/backend/system-idl/aaaaa-aa.did",
+    "build-template/src/frontend/canister.yaml",
+    "build-template/src/frontend/components.json",
+    "build-template/src/frontend/env.json",
+    "build-template/src/frontend/eslint-rules/no-bigint-in-query-keys.js",
+    "build-template/src/frontend/eslint-rules/require-internet-identity-provider.js",
+    "build-template/src/frontend/eslint.config.js",
+    "build-template/src/frontend/package.json",
+    "build-template/src/frontend/postcss.config.js",
+    "build-template/src/frontend/src/components/ui/accordion.tsx",
+    "build-template/src/frontend/src/components/ui/alert-dialog.tsx",
+    "build-template/src/frontend/src/components/ui/alert.tsx",
+    "build-template/src/frontend/src/components/ui/aspect-ratio.tsx",
+    "build-template/src/frontend/src/components/ui/avatar.tsx",
+    "build-template/src/frontend/src/components/ui/badge.tsx",
+    "build-template/src/frontend/src/components/ui/breadcrumb.tsx",
+    "build-template/src/frontend/src/components/ui/button.tsx",
+    "build-template/src/frontend/src/components/ui/calendar.tsx",
+    "build-template/src/frontend/src/components/ui/card.tsx",
+    "build-template/src/frontend/src/components/ui/carousel.tsx",
+    "build-template/src/frontend/src/components/ui/chart.tsx",
+    "build-template/src/frontend/src/components/ui/checkbox.tsx",
+    "build-template/src/frontend/src/components/ui/collapsible.tsx",
+    "build-template/src/frontend/src/components/ui/command.tsx",
+    "build-template/src/frontend/src/components/ui/context-menu.tsx",
+    "build-template/src/frontend/src/components/ui/dialog.tsx",
+    "build-template/src/frontend/src/components/ui/drawer.tsx",
+    "build-template/src/frontend/src/components/ui/dropdown-menu.tsx",
+    "build-template/src/frontend/src/components/ui/form.tsx",
+    "build-template/src/frontend/src/components/ui/hover-card.tsx",
+    "build-template/src/frontend/src/components/ui/input-otp.tsx",
+    "build-template/src/frontend/src/components/ui/input.tsx",
+    "build-template/src/frontend/src/components/ui/label.tsx",
+    "build-template/src/frontend/src/components/ui/menubar.tsx",
+    "build-template/src/frontend/src/components/ui/navigation-menu.tsx",
+    "build-template/src/frontend/src/components/ui/pagination.tsx",
+    "build-template/src/frontend/src/components/ui/popover.tsx",
+    "build-template/src/frontend/src/components/ui/progress.tsx",
+    "build-template/src/frontend/src/components/ui/radio-group.tsx",
+    "build-template/src/frontend/src/components/ui/resizable.tsx",
+    "build-template/src/frontend/src/components/ui/scroll-area.tsx",
+    "build-template/src/frontend/src/components/ui/select.tsx",
+    "build-template/src/frontend/src/components/ui/separator.tsx",
+    "build-template/src/frontend/src/components/ui/sheet.tsx",
+    "build-template/src/frontend/src/components/ui/sidebar.tsx",
+    "build-template/src/frontend/src/components/ui/skeleton.tsx",
+    "build-template/src/frontend/src/components/ui/slider.tsx",
+    "build-template/src/frontend/src/components/ui/sonner.tsx",
+    "build-template/src/frontend/src/components/ui/switch.tsx",
+    "build-template/src/frontend/src/components/ui/table.tsx",
+    "build-template/src/frontend/src/components/ui/tabs.tsx",
+    "build-template/src/frontend/src/components/ui/textarea.tsx",
+    "build-template/src/frontend/src/components/ui/toggle-group.tsx",
+    "build-template/src/frontend/src/components/ui/toggle.tsx",
+    "build-template/src/frontend/src/components/ui/tooltip.tsx",
+    "build-template/src/frontend/src/hooks/use-mobile.tsx",
+    "build-template/src/frontend/src/lib/utils.ts",
+    "build-template/src/frontend/tsconfig.json",
+    "build-template/src/frontend/vite.config.js",
+    "build-template/tsconfig.json",
+    "caffeine.lock.json",
+    "feature_evidence.json",
+    "frontend-file-summaries.txt",
+    "frontend-implementation-plan.json",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/public/assets/generated/hero-bg.dim_1920x1080.png",
+    "frontend/public/assets/generated/logo-emblem.dim_256x256.png",
+    "frontend/public/assets/generated/menu-brownies.dim_600x400.png",
+    "frontend/public/assets/generated/menu-falooda.dim_600x400.png",
+    "frontend/public/assets/generated/menu-fruitsalad.dim_600x400.png",
+    "frontend/public/assets/generated/menu-icecream.dim_600x400.png",
+    "frontend/public/assets/generated/menu-juices.dim_600x400.png",
+    "frontend/public/assets/generated/menu-kunafa.dim_600x400.png",
+    "frontend/public/assets/generated/menu-milkshakes.dim_600x400.png",
+    "frontend/public/assets/generated/menu-mojitos.dim_600x400.png",
+    "frontend/public/assets/generated/menu-nonvegchinese.dim_600x400.png",
+    "frontend/public/assets/generated/menu-nonvegstarters.dim_600x400.png",
+    "frontend/public/assets/generated/menu-specialshakes.dim_600x400.png",
+    "frontend/public/assets/generated/menu-vegchinese.dim_600x400.png",
+    "frontend/public/assets/generated/menu-vegstarters.dim_600x400.png",
+    "frontend/src/App.tsx",
+    "frontend/src/backend.d.ts",
+    "frontend/src/backend.ts",
+    "frontend/src/components/CartDrawer.tsx",
+    "frontend/src/components/Footer.tsx",
+    "frontend/src/components/Hero.tsx",
+    "frontend/src/components/MenuItemCard.tsx",
+    "frontend/src/components/Navbar.tsx",
+    "frontend/src/components/OrderStatusStepper.tsx",
+    "frontend/src/components/ProfileSetupModal.tsx",
+    "frontend/src/components/SpecialOffers.tsx",
+    "frontend/src/config.ts",
+    "frontend/src/contexts/CartContext.tsx",
+    "frontend/src/data/menuData.ts",
+    "frontend/src/declarations/backend.did.d.ts",
+    "frontend/src/declarations/backend.did.js",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/index.css",
+    "frontend/src/main.tsx",
+    "frontend/src/pages/CheckoutPage.tsx",
+    "frontend/src/pages/HomePage.tsx",
+    "frontend/src/pages/LoyaltyRewardsPage.tsx",
+    "frontend/src/pages/MenuPage.tsx",
+    "frontend/src/pages/OffersPage.tsx",
+    "frontend/src/pages/OrderSuccessPage.tsx",
+    "frontend/src/pages/OrderTrackingPage.tsx",
+    "frontend/src/pages/TableReservationPage.tsx",
+    "frontend/src/ui-summary.json",
+    "frontend/src/utils/StorageClient.ts",
+    "frontend/src/utils/menuImages.ts",
+    "frontend/src/utils/urlParams.ts",
+    "frontend/tailwind.config.js",
+    "project_state.json",
+    "scratch/component-selection.json",
+    "spec.md",
+    "spec_vs_diff_report.json"
+  ]
+}

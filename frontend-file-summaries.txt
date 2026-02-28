@@ -1,0 +1,13 @@
+{
+  "frontend/src/App.tsx": "Main application entry point that sets up TanStack Router with all routes (home, menu, offers, checkout, order-success, order-tracking, loyalty-rewards, table-reservation), wraps the app in CartProvider, and renders the root layout with Navbar, Footer, CartDrawer, ProfileSetupModal, and Toaster.",
+  "frontend/src/pages/HomePage.tsx": "Landing page with Hero, featured category grid, SpecialOffers, and Why Choose Us sections; fixes all `/menu` Links without a category by passing `search={{ category: undefined }}`.",
+  "frontend/src/pages/LoyaltyRewardsPage.tsx": "Authenticated loyalty rewards page showing the user's points balance, a progress bar toward the 50-point redemption milestone, a redeem button that applies a cart discount, and a how-it-works guide.",
+  "frontend/src/pages/TableReservationPage.tsx": "Authenticated table reservation page with a validated booking form (name, phone, date, time slot, party size), confirmation banner on success, and a list of existing reservations with cancel functionality.",
+  "frontend/src/pages/OrderTrackingPage.tsx": "Authenticated order tracking page that fetches and displays all user orders with a visual 4-stage status stepper, order details, items, and total amounts.",
+  "frontend/src/pages/MenuPage.tsx": "Full interactive menu page with category tab filters, search functionality, and a responsive grid of MenuItemCard components for all 136+ items; uses route search params for pre-filtering by category.",
+  "frontend/src/components/Footer.tsx": "Site footer with brand info, quick navigation links, business details (location, hours, services), Instagram social links, and caffeine.ai attribution; removes the unused Phone import.",
+  "frontend/src/components/CartDrawer.tsx": "Slide-out cart drawer with item list, quantity controls, add-on details, loyalty discount display, and checkout button; fixes navigate-to-menu by passing `search: { category: undefined }`.",
+  "frontend/src/components/Hero.tsx": "Full-screen hero section with background image, restaurant branding, rating/location/service badges, and CTA buttons; fixes the `/menu` Link by passing `search={{ category: undefined }}`.",
+  "frontend/src/pages/CheckoutPage.tsx": "Authenticated checkout page with order summary, loyalty discount, and Razorpay payment modal integration; fixes the navigate-to-menu redirect by passing `search: { category: undefined }`.",
+  "frontend/src/pages/OrderSuccessPage.tsx": "Order confirmation page showing order ID, location, and 15-minute promise with links to order tracking and menu; fixes the `/menu` Link by passing `search={{ category: undefined }}`."
+}

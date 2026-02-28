@@ -1,0 +1,120 @@
+import type { Principal } from "@icp-sdk/core/principal";
+export interface Some<T> {
+    __kind__: "Some";
+    value: T;
+}
+export interface None {
+    __kind__: "None";
+}
+export type Option<T> = Some<T> | None;
+export interface AddOn {
+    name: string;
+    extraPrice: bigint;
+}
+export interface TransformationOutput {
+    status: bigint;
+    body: Uint8Array;
+    headers: Array<http_header>;
+}
+export interface OrderItem {
+    qty: bigint;
+    itemId: string;
+    name: string;
+    price: bigint;
+}
+export interface Reservation {
+    status: string;
+    userId: Principal;
+    date: string;
+    name: string;
+    time: string;
+    partySize: bigint;
+    phone: string;
+    reservationId: string;
+}
+export interface Order {
+    status: string;
+    userId: Principal;
+    createdAt: bigint;
+    tableNumber?: string;
+    orderId: string;
+    totalAmount: bigint;
+    items: Array<OrderItem>;
+}
+export interface http_header {
+    value: string;
+    name: string;
+}
+export interface http_request_result {
+    status: bigint;
+    body: Uint8Array;
+    headers: Array<http_header>;
+}
+export interface MenuItem {
+    id: string;
+    name: string;
+    itemNumber: string;
+    addOns: Array<AddOn>;
+    category: string;
+    price: bigint;
+}
+export interface ShoppingItem {
+    productName: string;
+    currency: string;
+    quantity: bigint;
+    priceInCents: bigint;
+    productDescription: string;
+}
+export interface TransformationInput {
+    context: Uint8Array;
+    response: http_request_result;
+}
+export type StripeSessionStatus = {
+    __kind__: "completed";
+    completed: {
+        userPrincipal?: string;
+        response: string;
+    };
+} | {
+    __kind__: "failed";
+    failed: {
+        error: string;
+    };
+};
+export interface StripeConfiguration {
+    allowedCountries: Array<string>;
+    secretKey: string;
+}
+export interface UserProfile {
+    name: string;
+    email: string;
+}
+export enum UserRole {
+    admin = "admin",
+    user = "user",
+    guest = "guest"
+}
+export interface backendInterface {
+    addMenuItem(item: MenuItem): Promise<void>;
+    assignCallerUserRole(user: Principal, role: UserRole): Promise<void>;
+    cancelReservation(reservationId: string): Promise<void>;
+    createCheckoutSession(items: Array<ShoppingItem>, successUrl: string, cancelUrl: string): Promise<string>;
+    getCallerUserProfile(): Promise<UserProfile | null>;
+    getCallerUserRole(): Promise<UserRole>;
+    getMenuItems(): Promise<Array<MenuItem>>;
+    getMenuItemsByCategory(category: string): Promise<Array<MenuItem>>;
+    getOrdersByUser(userId: Principal): Promise<Array<Order>>;
+    getReservationsByUser(userId: Principal): Promise<Array<Reservation>>;
+    getStripeSessionStatus(sessionId: string): Promise<StripeSessionStatus>;
+    getUserPoints(userId: Principal): Promise<bigint>;
+    getUserProfile(user: Principal): Promise<UserProfile | null>;
+    isCallerAdmin(): Promise<boolean>;
+    isStripeConfigured(): Promise<boolean>;
+    makeReservation(reservation: Reservation): Promise<string>;
+    placeOrder(order: Order): Promise<string>;
+    redeemPoints(points: bigint): Promise<bigint>;
+    saveCallerUserProfile(profile: UserProfile): Promise<void>;
+    setStripeConfiguration(config: StripeConfiguration): Promise<void>;
+    transform(input: TransformationInput): Promise<TransformationOutput>;
+    updateOrderStatus(orderId: string, status: string): Promise<void>;
+}

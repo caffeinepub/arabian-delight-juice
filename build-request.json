@@ -1,0 +1,344 @@
+{
+  "kind": "build_request",
+  "title": "Arabian Delight Juice — Full Professional Café Website",
+  "projectName": "Arabian Delight Juice",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Apply an Arabian luxury premium visual theme throughout the entire site: deep jewel-toned palette (rich gold #C9A84C, deep maroon/burgundy, warm ivory/cream, and near-black backgrounds), ornate Arabic-inspired geometric pattern accents, elegant serif + stylized display typography, subtle shimmer/glow hover effects on cards, and a hero section featuring the restaurant name 'Arabian Delight Juice', the tagline 'Every Order in 15 Minutes', location 'Korutla, Telangana', rating '4.2 ⭐ (65 reviews)', price range '₹200–₹400', and service badges for Dine-in, Takeaway, and No-contact Delivery. The theme must be consistent across all pages and components.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Enhanced premium design with Arabian luxury theme",
+          "Menu with high quality photos of each"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Hero section displays restaurant name, tagline, location, rating, price range, and service type badges",
+        "Gold, maroon/burgundy, and ivory color palette is applied consistently site-wide",
+        "Arabic geometric pattern accents appear in section dividers and decorative elements",
+        "All interactive elements have appropriate hover/focus states with subtle shimmer or glow"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Build a sticky top navigation bar with the restaurant logo/name, navigation links to Home, Menu, Special Offers, Order Tracking, Loyalty Rewards, Table Reservation, and a persistent cart icon with item count badge. On mobile, collapse navigation into a hamburger menu.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Navigation is sticky and visible on scroll",
+        "Cart icon shows live item count badge",
+        "All section links scroll to or route to the correct sections/pages",
+        "Hamburger menu appears on mobile viewports"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Create a full interactive menu page displaying all 136+ items organized into the following named categories with category tabs/filters: Fresh Juices, Ice Creams, Milk Shakes, Mojito Mocktails, Special Milkshakes, Special Kunafa Treats, Falooda, Brownies, Specials, Fruit Salads, Veg Starters, Veg Chinese Main, Non-Veg Starters, Non-Veg Chinese. Each menu item card must display: item name, item number (e.g. 001), price in ₹, a generated food photo image, and an 'Add to Cart' button. Add-on options ('+₹30 With Ice Cream', '+₹30 With Dry Fruits', '+₹40 Extra Malai') must appear as selectable add-ons on applicable items (juices, milkshakes). Include all items and prices exactly as provided.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Menu with high quality photos of each"
+        ]
+      },
+      "acceptanceCriteria": [
+        "All 136+ items are displayed with correct names, numbers, and prices",
+        "Category tab filter switches between all 14 menu categories",
+        "Each card has an 'Add to Cart' button",
+        "Add-on options are selectable on eligible items",
+        "Prices are displayed in ₹ format"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Store the complete menu catalog in the Motoko backend as stable data. Each menu item must have: id (Text), name (Text), category (Text), price (Nat), itemNumber (Text), and addOns ([{name: Text; extraPrice: Nat}]). Expose query methods: getMenuItems() returning all items, getMenuItemsByCategory(category: Text) returning filtered items.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "getMenuItems() returns all 136+ items with correct data",
+        "getMenuItemsByCategory() correctly filters by category name",
+        "All prices and item numbers match the provided menu exactly"
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Implement a frontend shopping cart system using React state/context. Users can add items to cart, adjust quantities, remove items, and view add-on selections. A slide-out cart drawer shows all cart items, per-item subtotals, and total amount in ₹. Cart persists in localStorage across page refreshes.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Shopping cart system"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Add to Cart button adds items to cart and updates the nav badge count",
+        "Cart drawer slides open from the right showing all items",
+        "Quantity can be increased or decreased; item is removed at 0",
+        "Total amount updates reactively with all add-ons included",
+        "Cart state is restored from localStorage on page reload"
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Implement user authentication (sign up and log in) using Internet Identity. Display a 'Sign In' button in the navbar. When authenticated, show the user's principal-derived display name and a 'Sign Out' option. Gate order placement, order tracking, loyalty rewards, and table reservation behind authentication.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "User authentication"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Unauthenticated users see a 'Sign In' button that triggers Internet Identity",
+        "After login, user name/principal is shown in the navbar",
+        "Attempting to place an order or access protected sections while unauthenticated prompts login",
+        "Sign Out clears session and returns to unauthenticated state"
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "text": "Integrate Razorpay for payment. On checkout from the cart, authenticated users proceed to a checkout summary page showing order items, total amount, and a 'Pay with Razorpay' button. Use the Razorpay JavaScript SDK (loaded via script tag) to open the payment modal. On successful payment callback, create an order record in the backend. Display a success confirmation with an order ID.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Payment integration (Razorpay)"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Checkout page shows order summary and total",
+        "'Pay with Razorpay' opens the Razorpay payment modal",
+        "On payment success, an order is stored in the backend with status 'Confirmed'",
+        "User sees a confirmation screen with their order ID"
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "text": "Build an order management system in the Motoko backend. Each order record must store: orderId (Text), userId (Principal), items ([{itemId: Text; name: Text; qty: Nat; price: Nat}]), totalAmount (Nat), status (Text: 'Confirmed' | 'Preparing' | 'Ready' | 'Delivered'), createdAt (Int), and tableNumber (optional ?Text). Expose: placeOrder(order data) as an update call, getOrdersByUser(userId: Principal) as a query, and updateOrderStatus(orderId, status) as an admin update call.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Order tracking"
+        ]
+      },
+      "acceptanceCriteria": [
+        "placeOrder stores a new order and returns the generated orderId",
+        "getOrdersByUser returns all orders for the authenticated user",
+        "updateOrderStatus correctly changes order status",
+        "Order data model includes all required fields"
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "text": "Create an Order Tracking page for authenticated users. Display a list of their past and current orders with: order ID, date/time, items ordered, total amount, and a visual status stepper showing stages: Confirmed → Preparing → Ready → Delivered. The current status is highlighted on the stepper.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Order tracking"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Page shows all orders for the logged-in user",
+        "Each order has a status stepper with 4 stages",
+        "Current status stage is visually highlighted",
+        "Order items and total are clearly shown"
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "text": "Implement a Loyalty Rewards system in the backend. Each user earns 1 loyalty point per ₹10 spent. Store per-user points in a stable HashMap keyed by Principal. Expose: getUserPoints(userId) as a query, addPoints(userId, amount) called internally after order placement, redeemPoints(userId, points) as an update that deducts points and returns a discount amount (1 point = ₹1 discount, minimum redemption 50 points).",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Loyalty rewards"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Points are automatically added after each successful order",
+        "getUserPoints returns current point balance for a user",
+        "redeemPoints deducts points and returns discount, rejects if below 50 points",
+        "Points balance is persisted in stable storage"
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "text": "Build a Loyalty Rewards page for authenticated users. Display the user's current points balance, equivalent rupee value, a progress bar toward the next redemption milestone (50 points), and a 'Redeem Points' button that applies points as a discount on the next order at checkout.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Loyalty rewards"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Points balance and ₹ value are clearly displayed",
+        "Progress bar shows progress toward 50-point milestone",
+        "'Redeem Points' button is active only when balance ≥ 50",
+        "Redeemed discount is reflected in the cart/checkout total"
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "text": "Build a Table Reservation system. In the backend, store reservations with: reservationId (Text), userId (Principal), date (Text), time (Text), partySize (Nat), name (Text), phone (Text), and status (Text: 'Pending' | 'Confirmed' | 'Cancelled'). Expose: makeReservation(data) as an update, getReservationsByUser(userId) as a query, and cancelReservation(reservationId) as an update.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Table reservation"
+        ]
+      },
+      "acceptanceCriteria": [
+        "makeReservation stores a reservation and returns a reservationId",
+        "getReservationsByUser returns all reservations for the user",
+        "cancelReservation updates status to 'Cancelled'"
+      ]
+    },
+    {
+      "id": "REQ-13",
+      "text": "Create a Table Reservation page for authenticated users with a form collecting: name, phone number, date (date picker), time slot (dropdown with 30-min slots from 11:00 AM to 10:00 PM), and party size (1–20). On submission, show a confirmation with reservation ID and details. Below the form, show the user's existing reservations with status and a 'Cancel' option for Pending/Confirmed ones.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Table reservation"
+        ]
+      },
+      "acceptanceCriteria": [
+        "All form fields are present and validated before submission",
+        "Time slots span 11:00 AM to 10:00 PM in 30-min increments",
+        "Confirmation is shown after successful submission",
+        "Existing reservations are listed with their status",
+        "Cancel button is available for Pending/Confirmed reservations"
+      ]
+    },
+    {
+      "id": "REQ-14",
+      "text": "Create a Special Offers section on the home page and a dedicated Offers page. Hardcode at least 4 promotional offers in the frontend, for example: '20% off on all Kunafa items', 'Free Falooda on orders above ₹500', 'Buy 2 Milkshakes Get 1 Free', and 'Happy Hours: 11 AM–1 PM — 15% off on all Juices'. Display each offer as a visually distinct card with offer title, description, validity note, and a 'Grab Offer' button that pre-filters the menu to the relevant category.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Special offers section"
+        ]
+      },
+      "acceptanceCriteria": [
+        "At least 4 offer cards are displayed",
+        "Each card shows title, description, and validity",
+        "'Grab Offer' navigates to the menu with the relevant category filter applied",
+        "Offers section is accessible from the home page and dedicated offers page"
+      ]
+    },
+    {
+      "id": "REQ-15",
+      "text": "Add a footer with: Instagram links to @arabiandelightjuice and @rahil_yafai_muzammil, business location (Korutla, Telangana, India), opening hours (Opens 11 AM), service options (Dine-in, Takeaway, No-contact Delivery), and the tagline 'Every Order in 15 Minutes'. Include quick navigation links to all main sections.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Both Instagram handles are clickable links pointing to their respective Instagram profile URLs",
+        "Location, hours, and service types are displayed",
+        "Tagline is visible in the footer",
+        "Quick navigation links work correctly"
+      ]
+    },
+    {
+      "id": "REQ-16",
+      "text": "Render all generated menu food photos and decorative images as static assets from frontend/public/assets/generated. Display the hero background image, logo emblem, and per-category food photos in the menu cards. Use the exact generated filenames provided in imageRequirements.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Menu with high quality photos of each"
+        ]
+      },
+      "acceptanceCriteria": [
+        "All image references use paths under /assets/generated/",
+        "Hero section displays the hero background image",
+        "Logo emblem appears in navbar and footer",
+        "Each menu category section uses the corresponding food photo on item cards"
+      ]
+    }
+  ],
+  "constraints": [
+    "All Motoko logic must remain in a single backend/main.mo actor file",
+    "Do not edit any files under frontend/src/hooks/ or frontend/src/components/ui",
+    "User authentication must use Internet Identity only — no third-party auth providers",
+    "All prices must be displayed in Indian Rupees (₹) exactly as provided",
+    "Menu item names, numbers, and prices must match the provided menu data exactly"
+  ],
+  "nonGoals": [
+    "Real-time order status push notifications or WebSocket updates",
+    "Admin dashboard for managing menu items or orders via UI",
+    "Multi-language support",
+    "GPS-based delivery tracking",
+    "Third-party food delivery platform integration (Swiggy, Zomato)",
+    "Email or SMS order confirmation",
+    "Actual Razorpay live key configuration (use test mode keys)"
+  ],
+  "imageRequirements": {
+    "required": [
+      "Arabian luxury restaurant hero background — ornate gold and deep maroon geometric Arabic patterns on a near-black background with warm ambient lighting (hero-bg.dim_1920x1080.png)",
+      "Arabian Delight Juice circular logo emblem — gold Arabic calligraphy style ornate badge on dark background with crescent and star motif (logo-emblem.dim_256x256.png)",
+      "Fresh tropical juice glasses — vibrant colorful assortment of fresh fruit juices in tall glasses with garnishes on dark stone surface (menu-juices.dim_600x400.png)",
+      "Artisan ice cream scoops — premium scoops of vanilla, chocolate and strawberry ice cream in a dark moody setup (menu-icecream.dim_600x400.png)",
+      "Indulgent milkshakes — thick creamy milkshakes topped with KitKat, Oreo, Nutella drizzle in tall glasses with dark background (menu-milkshakes.dim_600x400.png)",
+      "Colorful mojito mocktails — array of vibrant mojito mocktails with mint, lime slices and colorful syrups in elegant glassware (menu-mojitos.dim_600x400.png)",
+      "Arabian Kunafa dessert — golden crispy shredded phyllo kunafa filled with stretchy cheese and drizzled with rose syrup on elegant plate (menu-kunafa.dim_600x400.png)",
+      "Layered falooda glasses — tall ornate glasses of pink and white falooda with rose syrup, basil seeds and kulfi on dark surface (menu-falooda.dim_600x400.png)",
+      "Sizzling brownie dessert — warm dark chocolate brownie on a sizzling cast iron plate with vanilla ice cream melting over it (menu-brownies.dim_600x400.png)",
+      "Exotic matka fruit salad — colorful fresh fruit salad served in a traditional clay matka pot garnished with cream (menu-fruitsalad.dim_600x400.png)",
+      "Sizzling paneer starter platter — golden paneer chilly and paneer 65 on a dark slate board with chutney (menu-vegstarters.dim_600x400.png)",
+      "Indo-Chinese fried rice and noodles — steam rising from a wok with schezwan fried rice and noodles on dark background (menu-vegchinese.dim_600x400.png)",
+      "Sizzling chicken starter platter — dragon chicken and chicken majestic on a hot cast iron plate with garnish (menu-nonvegstarters.dim_600x400.png)",
+      "Non-veg Chinese noodles and rice — chicken schezwan noodles and fried rice in bowls with chopsticks and dark moody lighting (menu-nonvegchinese.dim_600x400.png)",
+      "Special milkshake exotic varieties — avocado dates and mulberry milkshakes in premium dark glass bottles (menu-specialshakes.dim_600x400.png)",
+      "Special treats section — coconut punch and mango malai in traditional bowls with decorative garnish (menu-specials.dim_600x400.png)",
+      "Loyalty rewards decorative banner — gold coins and star icons on deep maroon background with Arabic ornamental border (loyalty-banner.dim_1200x400.png)",
+      "Special offers decorative banner — gold ribbon and confetti on dark jewel-toned background with Arabic geometric border (offers-banner.dim_1200x400.png)"
+    ],
+    "edits": []
+  }
+}
