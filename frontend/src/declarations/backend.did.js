@@ -40,10 +40,6 @@ export const ShoppingItem = IDL.Record({
   'priceInCents' : IDL.Nat,
   'productDescription' : IDL.Text,
 });
-export const UserProfile = IDL.Record({
-  'name' : IDL.Text,
-  'email' : IDL.Text,
-});
 export const OrderItem = IDL.Record({
   'qty' : IDL.Nat,
   'itemId' : IDL.Text,
@@ -69,6 +65,20 @@ export const Reservation = IDL.Record({
   'phone' : IDL.Text,
   'reservationId' : IDL.Text,
 });
+export const UserProfile = IDL.Record({
+  'name' : IDL.Text,
+  'email' : IDL.Text,
+  'address' : IDL.Text,
+  'phoneNumber' : IDL.Text,
+});
+export const CartItem = IDL.Record({
+  'qty' : IDL.Nat,
+  'itemId' : IDL.Text,
+  'name' : IDL.Text,
+  'price' : IDL.Nat,
+  'serializedAddOns' : IDL.Text,
+});
+export const Cart = IDL.Record({ 'items' : IDL.Vec(CartItem) });
 export const StripeSessionStatus = IDL.Variant({
   'completed' : IDL.Record({
     'userPrincipal' : IDL.Opt(IDL.Text),
@@ -135,8 +145,13 @@ export const idlService = IDL.Service({
       [IDL.Text],
       [],
     ),
+  'deleteMenuItem' : IDL.Func([IDL.Text], [], []),
+  'getAllOrders' : IDL.Func([], [IDL.Vec(Order)], ['query']),
+  'getAllReservations' : IDL.Func([], [IDL.Vec(Reservation)], ['query']),
   'getCallerUserProfile' : IDL.Func([], [IDL.Opt(UserProfile)], ['query']),
   'getCallerUserRole' : IDL.Func([], [UserRole], ['query']),
+  'getCart' : IDL.Func([], [IDL.Opt(Cart)], ['query']),
+  'getLoyaltyPoints' : IDL.Func([IDL.Text], [IDL.Nat], ['query']),
   'getMenuItems' : IDL.Func([], [IDL.Vec(MenuItem)], ['query']),
   'getMenuItemsByCategory' : IDL.Func(
       [IDL.Text],
@@ -150,7 +165,6 @@ export const idlService = IDL.Service({
       ['query'],
     ),
   'getStripeSessionStatus' : IDL.Func([IDL.Text], [StripeSessionStatus], []),
-  'getUserPoints' : IDL.Func([IDL.Principal], [IDL.Nat], ['query']),
   'getUserProfile' : IDL.Func(
       [IDL.Principal],
       [IDL.Opt(UserProfile)],
@@ -159,15 +173,18 @@ export const idlService = IDL.Service({
   'isCallerAdmin' : IDL.Func([], [IDL.Bool], ['query']),
   'isStripeConfigured' : IDL.Func([], [IDL.Bool], ['query']),
   'makeReservation' : IDL.Func([Reservation], [IDL.Text], []),
-  'placeOrder' : IDL.Func([Order], [IDL.Text], []),
-  'redeemPoints' : IDL.Func([IDL.Nat], [IDL.Nat], []),
+  'placeOrder' : IDL.Func([Order, IDL.Text], [IDL.Text], []),
+  'redeemPoints' : IDL.Func([IDL.Text, IDL.Nat], [IDL.Nat], []),
   'saveCallerUserProfile' : IDL.Func([UserProfile], [], []),
+  'setPoints' : IDL.Func([IDL.Text, IDL.Nat], [], []),
   'setStripeConfiguration' : IDL.Func([StripeConfiguration], [], []),
   'transform' : IDL.Func(
       [TransformationInput],
       [TransformationOutput],
       ['query'],
     ),
+  'updateCart' : IDL.Func([Cart], [], []),
+  'updateMenuItem' : IDL.Func([MenuItem], [], []),
   'updateOrderStatus' : IDL.Func([IDL.Text, IDL.Text], [], []),
 });
 
@@ -206,7 +223,6 @@ export const idlFactory = ({ IDL }) => {
     'priceInCents' : IDL.Nat,
     'productDescription' : IDL.Text,
   });
-  const UserProfile = IDL.Record({ 'name' : IDL.Text, 'email' : IDL.Text });
   const OrderItem = IDL.Record({
     'qty' : IDL.Nat,
     'itemId' : IDL.Text,
@@ -232,6 +248,20 @@ export const idlFactory = ({ IDL }) => {
     'phone' : IDL.Text,
     'reservationId' : IDL.Text,
   });
+  const UserProfile = IDL.Record({
+    'name' : IDL.Text,
+    'email' : IDL.Text,
+    'address' : IDL.Text,
+    'phoneNumber' : IDL.Text,
+  });
+  const CartItem = IDL.Record({
+    'qty' : IDL.Nat,
+    'itemId' : IDL.Text,
+    'name' : IDL.Text,
+    'price' : IDL.Nat,
+    'serializedAddOns' : IDL.Text,
+  });
+  const Cart = IDL.Record({ 'items' : IDL.Vec(CartItem) });
   const StripeSessionStatus = IDL.Variant({
     'completed' : IDL.Record({
       'userPrincipal' : IDL.Opt(IDL.Text),
@@ -295,8 +325,13 @@ export const idlFactory = ({ IDL }) => {
         [IDL.Text],
         [],
       ),
+    'deleteMenuItem' : IDL.Func([IDL.Text], [], []),
+    'getAllOrders' : IDL.Func([], [IDL.Vec(Order)], ['query']),
+    'getAllReservations' : IDL.Func([], [IDL.Vec(Reservation)], ['query']),
     'getCallerUserProfile' : IDL.Func([], [IDL.Opt(UserProfile)], ['query']),
     'getCallerUserRole' : IDL.Func([], [UserRole], ['query']),
+    'getCart' : IDL.Func([], [IDL.Opt(Cart)], ['query']),
+    'getLoyaltyPoints' : IDL.Func([IDL.Text], [IDL.Nat], ['query']),
     'getMenuItems' : IDL.Func([], [IDL.Vec(MenuItem)], ['query']),
     'getMenuItemsByCategory' : IDL.Func(
         [IDL.Text],
@@ -310,7 +345,6 @@ export const idlFactory = ({ IDL }) => {
         ['query'],
       ),
     'getStripeSessionStatus' : IDL.Func([IDL.Text], [StripeSessionStatus], []),
-    'getUserPoints' : IDL.Func([IDL.Principal], [IDL.Nat], ['query']),
     'getUserProfile' : IDL.Func(
         [IDL.Principal],
         [IDL.Opt(UserProfile)],
@@ -319,15 +353,18 @@ export const idlFactory = ({ IDL }) => {
     'isCallerAdmin' : IDL.Func([], [IDL.Bool], ['query']),
     'isStripeConfigured' : IDL.Func([], [IDL.Bool], ['query']),
     'makeReservation' : IDL.Func([Reservation], [IDL.Text], []),
-    'placeOrder' : IDL.Func([Order], [IDL.Text], []),
-    'redeemPoints' : IDL.Func([IDL.Nat], [IDL.Nat], []),
+    'placeOrder' : IDL.Func([Order, IDL.Text], [IDL.Text], []),
+    'redeemPoints' : IDL.Func([IDL.Text, IDL.Nat], [IDL.Nat], []),
     'saveCallerUserProfile' : IDL.Func([UserProfile], [], []),
+    'setPoints' : IDL.Func([IDL.Text, IDL.Nat], [], []),
     'setStripeConfiguration' : IDL.Func([StripeConfiguration], [], []),
     'transform' : IDL.Func(
         [TransformationInput],
         [TransformationOutput],
         ['query'],
       ),
+    'updateCart' : IDL.Func([Cart], [], []),
+    'updateMenuItem' : IDL.Func([MenuItem], [], []),
     'updateOrderStatus' : IDL.Func([IDL.Text, IDL.Text], [], []),
   });
 };

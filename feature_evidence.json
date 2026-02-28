@@ -2,12 +2,10 @@
   "kind": "feature_evidence_report",
   "features": [
     {
-      "featureId": "feature-apply-an-arabian-luxury-premium-visual-theme-throughout-the-entire-site-deep-jewel-toned-palette-rich-gold-c9a84c-deep-maroon-burgundy-warm-ivory-cream-and-near-black-backgrounds-ornate-arabic-inspired-geometric-pattern-accents-elegant-serif-stylized-display-typography-subtle-shimmer-glow-hover-effects-on-cards-and-a-hero-section-featuring-the-restaurant-name-arabian-delight-juice-the-tagline-every-order-in-15-minutes-location-korutla-telangana-rating-4-2-65-reviews-price-range-200-400-and-service-badges-for-dine-in-takeaway-and-no-contact-delivery-the-theme-must-be-consistent-across-all-pages-and-components",
-      "featureTitle": "Apply an Arabian luxury premium visual theme throughout the entire site: deep jewel-toned palette (rich gold #C9A84C, deep maroon/burgundy, warm ivory/cream, and near-black backgrounds), ornate Arabic-inspired geometric pattern accents, elegant serif + stylized display typography, subtle shimmer/glow hover effects on cards, and a hero section featuring the restaurant name 'Arabian Delight Juice', the tagline 'Every Order in 15 Minutes', location 'Korutla, Telangana', rating '4.2 ⭐ (65 reviews)', price range '₹200–₹400', and service badges for Dine-in, Takeaway, and No-contact Delivery. The theme must be consistent across all pages and components.",
+      "featureId": "feature-add-a-delivery-details-form-at-the-checkout-page-that-collects-customer-s-full-name-phone-number-and-area-in-korutla-with-placeholder-examples-like-near-gandhi-road-metpally-road-the-form-must-validate-that-all-three-fields-are-filled-before-allowing-submission",
+      "featureTitle": "Add a Delivery Details form at the checkout page that collects: customer's Full Name, Phone Number, and Area in Korutla (with placeholder examples like 'Near Gandhi Road, Metpally Road'). The form must validate that all three fields are filled before allowing submission.",
       "files": [
-        "frontend/src/components/Hero.tsx",
-        "frontend/src/index.css",
-        "frontend/tailwind.config.js"
+        "frontend/src/pages/CheckoutPage.tsx"
       ],
       "components": [
         "authorization@4.0.0",
@@ -26,10 +24,10 @@
       "confidence": "high"
     },
     {
-      "featureId": "feature-build-a-sticky-top-navigation-bar-with-the-restaurant-logo-name-navigation-links-to-home-menu-special-offers-order-tracking-loyalty-rewards-table-reservation-and-a-persistent-cart-icon-with-item-count-badge-on-mobile-collapse-navigation-into-a-hamburger-menu",
-      "featureTitle": "Build a sticky top navigation bar with the restaurant logo/name, navigation links to Home, Menu, Special Offers, Order Tracking, Loyalty Rewards, Table Reservation, and a persistent cart icon with item count badge. On mobile, collapse navigation into a hamburger menu.",
+      "featureId": "feature-wire-the-checkout-submit-button-to-open-whatsapp-with-a-pre-filled-message-sent-to-the-number-8074418521-the-message-must-include-the-customer-s-name-phone-number-area-the-full-list-of-ordered-items-with-quantities-and-prices-and-the-order-total",
+      "featureTitle": "Wire the checkout 'Submit' button to open WhatsApp with a pre-filled message sent to the number 8074418521. The message must include the customer's Name, Phone Number, Area, the full list of ordered items with quantities and prices, and the order total.",
       "files": [
-        "frontend/src/components/Navbar.tsx"
+        "frontend/src/pages/CheckoutPage.tsx"
       ],
       "components": [
         "authorization@4.0.0",
@@ -48,12 +46,10 @@
       "confidence": "high"
     },
     {
-      "featureId": "feature-create-a-full-interactive-menu-page-displaying-all-136-items-organized-into-the-following-named-categories-with-category-tabs-filters-fresh-juices-ice-creams-milk-shakes-mojito-mocktails-special-milkshakes-special-kunafa-treats-falooda-brownies-specials-fruit-salads-veg-starters-veg-chinese-main-non-veg-starters-non-veg-chinese-each-menu-item-card-must-display-item-name-item-number-e-g-001-price-in-a-generated-food-photo-image-and-an-add-to-cart-button-add-on-options-30-with-ice-cream-30-with-dry-fruits-40-extra-malai-must-appear-as-selectable-add-ons-on-applicable-items-juices-milkshakes-include-all-items-and-prices-exactly-as-provided",
-      "featureTitle": "Create a full interactive menu page displaying all 136+ items organized into the following named categories with category tabs/filters: Fresh Juices, Ice Creams, Milk Shakes, Mojito Mocktails, Special Milkshakes, Special Kunafa Treats, Falooda, Brownies, Specials, Fruit Salads, Veg Starters, Veg Chinese Main, Non-Veg Starters, Non-Veg Chinese. Each menu item card must display: item name, item number (e.g. 001), price in ₹, a generated food photo image, and an 'Add to Cart' button. Add-on options ('+₹30 With Ice Cream', '+₹30 With Dry Fruits', '+₹40 Extra Malai') must appear as selectable add-ons on applicable items (juices, milkshakes). Include all items and prices exactly as provided.",
+      "featureId": "feature-add-a-payment-method-section-to-the-checkout-page-with-two-options-1-pay-via-upi-selecting-this-displays-the-owner-s-upi-qr-code-image-as-a-static-asset-and-2-cash-on-delivery-selecting-this-shows-a-confirmation-note-that-payment-will-be-collected-upon-delivery-the-selected-payment-method-must-be-included-in-the-whatsapp-message-sent-on-submit",
+      "featureTitle": "Add a Payment Method section to the checkout page with two options: (1) 'Pay via UPI' — selecting this displays the owner's UPI QR code image as a static asset, and (2) 'Cash on Delivery' — selecting this shows a confirmation note that payment will be collected upon delivery. The selected payment method must be included in the WhatsApp message sent on Submit.",
       "files": [
-        "frontend/src/components/MenuItemCard.tsx",
-        "frontend/src/pages/MenuPage.tsx",
-        "frontend/src/utils/menuImages.ts"
+        "frontend/src/pages/CheckoutPage.tsx"
       ],
       "components": [
         "authorization@4.0.0",
@@ -72,12 +68,11 @@
       "confidence": "high"
     },
     {
-      "featureId": "feature-implement-a-frontend-shopping-cart-system-using-react-state-context-users-can-add-items-to-cart-adjust-quantities-remove-items-and-view-add-on-selections-a-slide-out-cart-drawer-shows-all-cart-items-per-item-subtotals-and-total-amount-in-cart-persists-in-localstorage-across-page-refreshes",
-      "featureTitle": "Implement a frontend shopping cart system using React state/context. Users can add items to cart, adjust quantities, remove items, and view add-on selections. A slide-out cart drawer shows all cart items, per-item subtotals, and total amount in ₹. Cart persists in localStorage across page refreshes.",
+      "featureId": "feature-add-a-loyalty-program-section-to-the-checkout-page-or-as-a-standalone-accessible-section-where-a-customer-can-enter-their-phone-number-to-check-their-current-points-balance-after-a-successful-order-submission-automatically-award-1-point-per-juice-item-in-the-order-to-the-entered-phone-number-if-the-customer-s-points-total-reaches-or-exceeds-10-display-a-congratulatory-message-congratulations-you-ve-earned-a-free-arabian-delight-special-prominently-on-screen",
+      "featureTitle": "Add a Loyalty Program section to the checkout page (or as a standalone accessible section) where a customer can enter their phone number to check their current points balance. After a successful order submission, automatically award 1 point per juice item in the order to the entered phone number. If the customer's points total reaches or exceeds 10, display a congratulatory message: 'Congratulations! You've earned a free Arabian Delight Special!' prominently on screen.",
       "files": [
-        "frontend/src/App.tsx",
-        "frontend/src/components/CartDrawer.tsx",
-        "frontend/src/contexts/CartContext.tsx"
+        "frontend/src/hooks/useQueries.ts",
+        "frontend/src/pages/CheckoutPage.tsx"
       ],
       "components": [
         "authorization@4.0.0",
@@ -92,163 +87,6 @@
       ],
       "testIds": [
         "REQ-5"
-      ],
-      "confidence": "high"
-    },
-    {
-      "featureId": "feature-implement-user-authentication-sign-up-and-log-in-using-internet-identity-display-a-sign-in-button-in-the-navbar-when-authenticated-show-the-user-s-principal-derived-display-name-and-a-sign-out-option-gate-order-placement-order-tracking-loyalty-rewards-and-table-reservation-behind-authentication",
-      "featureTitle": "Implement user authentication (sign up and log in) using Internet Identity. Display a 'Sign In' button in the navbar. When authenticated, show the user's principal-derived display name and a 'Sign Out' option. Gate order placement, order tracking, loyalty rewards, and table reservation behind authentication.",
-      "files": [
-        "frontend/src/components/ProfileSetupModal.tsx"
-      ],
-      "components": [
-        "authorization@4.0.0",
-        "blob-storage@4.0.0",
-        "stripe@3.0.0",
-        "core-infrastructure@1.0.2",
-        "shadcn-ui@1.0.0",
-        "build-template-react@1.0.0",
-        "initial-app@1.0.0",
-        "github-export-icp-cli@1.0.0",
-        "http-outcalls@3.0.0"
-      ],
-      "testIds": [
-        "REQ-6"
-      ],
-      "confidence": "high"
-    },
-    {
-      "featureId": "feature-integrate-razorpay-for-payment-on-checkout-from-the-cart-authenticated-users-proceed-to-a-checkout-summary-page-showing-order-items-total-amount-and-a-pay-with-razorpay-button-use-the-razorpay-javascript-sdk-loaded-via-script-tag-to-open-the-payment-modal-on-successful-payment-callback-create-an-order-record-in-the-backend-display-a-success-confirmation-with-an-order-id",
-      "featureTitle": "Integrate Razorpay for payment. On checkout from the cart, authenticated users proceed to a checkout summary page showing order items, total amount, and a 'Pay with Razorpay' button. Use the Razorpay JavaScript SDK (loaded via script tag) to open the payment modal. On successful payment callback, create an order record in the backend. Display a success confirmation with an order ID.",
-      "files": [
-        "frontend/src/pages/CheckoutPage.tsx",
-        "frontend/src/pages/OrderSuccessPage.tsx"
-      ],
-      "components": [
-        "authorization@4.0.0",
-        "blob-storage@4.0.0",
-        "stripe@3.0.0",
-        "core-infrastructure@1.0.2",
-        "shadcn-ui@1.0.0",
-        "build-template-react@1.0.0",
-        "initial-app@1.0.0",
-        "github-export-icp-cli@1.0.0",
-        "http-outcalls@3.0.0"
-      ],
-      "testIds": [
-        "REQ-7"
-      ],
-      "confidence": "high"
-    },
-    {
-      "featureId": "feature-create-an-order-tracking-page-for-authenticated-users-display-a-list-of-their-past-and-current-orders-with-order-id-date-time-items-ordered-total-amount-and-a-visual-status-stepper-showing-stages-confirmed-preparing-ready-delivered-the-current-status-is-highlighted-on-the-stepper",
-      "featureTitle": "Create an Order Tracking page for authenticated users. Display a list of their past and current orders with: order ID, date/time, items ordered, total amount, and a visual status stepper showing stages: Confirmed → Preparing → Ready → Delivered. The current status is highlighted on the stepper.",
-      "files": [
-        "frontend/src/components/OrderStatusStepper.tsx",
-        "frontend/src/pages/OrderTrackingPage.tsx"
-      ],
-      "components": [
-        "authorization@4.0.0",
-        "blob-storage@4.0.0",
-        "stripe@3.0.0",
-        "core-infrastructure@1.0.2",
-        "shadcn-ui@1.0.0",
-        "build-template-react@1.0.0",
-        "initial-app@1.0.0",
-        "github-export-icp-cli@1.0.0",
-        "http-outcalls@3.0.0"
-      ],
-      "testIds": [
-        "REQ-9"
-      ],
-      "confidence": "high"
-    },
-    {
-      "featureId": "feature-build-a-loyalty-rewards-page-for-authenticated-users-display-the-user-s-current-points-balance-equivalent-rupee-value-a-progress-bar-toward-the-next-redemption-milestone-50-points-and-a-redeem-points-button-that-applies-points-as-a-discount-on-the-next-order-at-checkout",
-      "featureTitle": "Build a Loyalty Rewards page for authenticated users. Display the user's current points balance, equivalent rupee value, a progress bar toward the next redemption milestone (50 points), and a 'Redeem Points' button that applies points as a discount on the next order at checkout.",
-      "files": [
-        "frontend/src/pages/LoyaltyRewardsPage.tsx"
-      ],
-      "components": [
-        "authorization@4.0.0",
-        "blob-storage@4.0.0",
-        "stripe@3.0.0",
-        "core-infrastructure@1.0.2",
-        "shadcn-ui@1.0.0",
-        "build-template-react@1.0.0",
-        "initial-app@1.0.0",
-        "github-export-icp-cli@1.0.0",
-        "http-outcalls@3.0.0"
-      ],
-      "testIds": [
-        "REQ-11"
-      ],
-      "confidence": "high"
-    },
-    {
-      "featureId": "feature-create-a-table-reservation-page-for-authenticated-users-with-a-form-collecting-name-phone-number-date-date-picker-time-slot-dropdown-with-30-min-slots-from-11-00-am-to-10-00-pm-and-party-size-1-20-on-submission-show-a-confirmation-with-reservation-id-and-details-below-the-form-show-the-user-s-existing-reservations-with-status-and-a-cancel-option-for-pending-confirmed-ones",
-      "featureTitle": "Create a Table Reservation page for authenticated users with a form collecting: name, phone number, date (date picker), time slot (dropdown with 30-min slots from 11:00 AM to 10:00 PM), and party size (1–20). On submission, show a confirmation with reservation ID and details. Below the form, show the user's existing reservations with status and a 'Cancel' option for Pending/Confirmed ones.",
-      "files": [
-        "frontend/src/pages/TableReservationPage.tsx"
-      ],
-      "components": [
-        "authorization@4.0.0",
-        "blob-storage@4.0.0",
-        "stripe@3.0.0",
-        "core-infrastructure@1.0.2",
-        "shadcn-ui@1.0.0",
-        "build-template-react@1.0.0",
-        "initial-app@1.0.0",
-        "github-export-icp-cli@1.0.0",
-        "http-outcalls@3.0.0"
-      ],
-      "testIds": [
-        "REQ-13"
-      ],
-      "confidence": "high"
-    },
-    {
-      "featureId": "feature-create-a-special-offers-section-on-the-home-page-and-a-dedicated-offers-page-hardcode-at-least-4-promotional-offers-in-the-frontend-for-example-20-off-on-all-kunafa-items-free-falooda-on-orders-above-500-buy-2-milkshakes-get-1-free-and-happy-hours-11-am-1-pm-15-off-on-all-juices-display-each-offer-as-a-visually-distinct-card-with-offer-title-description-validity-note-and-a-grab-offer-button-that-pre-filters-the-menu-to-the-relevant-category",
-      "featureTitle": "Create a Special Offers section on the home page and a dedicated Offers page. Hardcode at least 4 promotional offers in the frontend, for example: '20% off on all Kunafa items', 'Free Falooda on orders above ₹500', 'Buy 2 Milkshakes Get 1 Free', and 'Happy Hours: 11 AM–1 PM — 15% off on all Juices'. Display each offer as a visually distinct card with offer title, description, validity note, and a 'Grab Offer' button that pre-filters the menu to the relevant category.",
-      "files": [
-        "frontend/src/components/SpecialOffers.tsx",
-        "frontend/src/pages/OffersPage.tsx"
-      ],
-      "components": [
-        "authorization@4.0.0",
-        "blob-storage@4.0.0",
-        "stripe@3.0.0",
-        "core-infrastructure@1.0.2",
-        "shadcn-ui@1.0.0",
-        "build-template-react@1.0.0",
-        "initial-app@1.0.0",
-        "github-export-icp-cli@1.0.0",
-        "http-outcalls@3.0.0"
-      ],
-      "testIds": [
-        "REQ-14"
-      ],
-      "confidence": "high"
-    },
-    {
-      "featureId": "feature-add-a-footer-with-instagram-links-to-arabiandelightjuice-and-rahil-yafai-muzammil-business-location-korutla-telangana-india-opening-hours-opens-11-am-service-options-dine-in-takeaway-no-contact-delivery-and-the-tagline-every-order-in-15-minutes-include-quick-navigation-links-to-all-main-sections",
-      "featureTitle": "Add a footer with: Instagram links to @arabiandelightjuice and @rahil_yafai_muzammil, business location (Korutla, Telangana, India), opening hours (Opens 11 AM), service options (Dine-in, Takeaway, No-contact Delivery), and the tagline 'Every Order in 15 Minutes'. Include quick navigation links to all main sections.",
-      "files": [
-        "frontend/src/components/Footer.tsx"
-      ],
-      "components": [
-        "authorization@4.0.0",
-        "blob-storage@4.0.0",
-        "stripe@3.0.0",
-        "core-infrastructure@1.0.2",
-        "shadcn-ui@1.0.0",
-        "build-template-react@1.0.0",
-        "initial-app@1.0.0",
-        "github-export-icp-cli@1.0.0",
-        "http-outcalls@3.0.0"
-      ],
-      "testIds": [
-        "REQ-15"
       ],
       "confidence": "high"
     }

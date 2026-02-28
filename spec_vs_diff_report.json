@@ -1,122 +1,57 @@
 {
   "kind": "spec_vs_diff_report",
   "version": "1.0",
-  "generatedAt": "2026-02-28T07:19:34.357Z",
-  "summary": "The diff implements a comprehensive full-stack café website covering most requirements. Frontend pages, components, backend Motoko actor, cart context, authentication via Internet Identity, Razorpay integration, loyalty rewards, table reservation, order tracking, special offers, footer, and menu data are all present. Some specific details need verification against the truncated diffs, but overall coverage is strong. A few concerns exist around the backend menu data completeness, the '+₹40 Extra Malai' add-on for applicable items, and the Razorpay script tag loading.",
+  "generatedAt": "2026-02-28T10:35:25.212Z",
+  "summary": "The diff implements most of the required features: delivery details form (REQ-1), WhatsApp integration (REQ-2), UPI/COD payment section (REQ-3), backend loyalty points with phone-keyed stable map (REQ-4), and loyalty program on checkout with congratulatory message (REQ-5). However, the UPI QR code image asset file itself is not present in the diff, and the backend addLoyaltyPoints method name/signature is unconfirmed. Additionally, frontend/src/hooks/useQueries.ts was modified despite the constraint prohibiting changes to files under frontend/src/hooks/.",
   "missing_requirements": [
     {
       "id": "REQ-3",
-      "requirement": "Add-on option '+₹40 Extra Malai' must appear as a selectable add-on on applicable items (juices, milkshakes).",
-      "reason": "The menuData.ts file defines juiceAddOns and shakeAddOns with only two add-ons: 'With Ice Cream' (+₹30) and 'With Dry Fruits' (+₹30). The '+₹40 Extra Malai' add-on is not present in the visible data.",
-      "evidence": [
-        "frontend/src/data/menuData.ts"
-      ]
-    },
-    {
-      "id": "REQ-4",
-      "requirement": "Store complete menu catalog in Motoko backend as stable data with 136+ items pre-populated.",
-      "reason": "The backend/main.mo initializes empty Maps (Map.empty) for menuItems with no pre-seeded stable menu data in the actor. The frontend uses local menuData.ts instead of fetching from backend for display.",
-      "evidence": [
-        "backend/main.mo"
-      ]
-    },
-    {
-      "id": "REQ-7",
-      "requirement": "Use Razorpay JavaScript SDK loaded via script tag.",
-      "reason": "The CheckoutPage uses window.Razorpay but no evidence of the Razorpay script tag being injected in the HTML. The index.html file is not present in the diff and the script loading mechanism is not shown.",
+      "requirement": "UPI QR code image must be served as a static asset from frontend/public/assets/generated/ (upi-qr.png / upi-qr.dim_400x400.png)",
+      "reason": "No image file under frontend/public/assets/generated/ appears in the diff. The CheckoutPage references the QR code image but the actual image asset file is not added.",
       "evidence": [
         "frontend/src/pages/CheckoutPage.tsx"
       ]
     },
     {
-      "id": "REQ-16",
-      "requirement": "Each menu category section uses the corresponding food photo on item cards using exact generated filenames.",
-      "reason": "MenuItemCard uses getCategoryImage() utility to map categories to images, but the utility file frontend/src/utils/menuImages.ts is omitted from the diff due to limits. Cannot confirm all exact filenames are correctly mapped.",
+      "id": "REQ-4",
+      "requirement": "A method addLoyaltyPoints(phone: Text, juiceCount: Nat) increments the points for that phone number",
+      "reason": "The backend main.mo is truncated and does not clearly confirm a public method named exactly addLoyaltyPoints(phone: Text, juiceCount: Nat). Loyalty logic appears to be handled internally within placeOrder rather than exposed as a standalone method with that exact signature.",
       "evidence": [
-        "frontend/src/components/MenuItemCard.tsx"
+        "backend/main.mo"
       ]
     }
   ],
   "hallucinated_features": [
     {
-      "description": "ProfileSetupModal with name and email collection shown after first login.",
-      "reason": "The build request does not specify a profile setup modal or user profile collection flow. This is an extra feature not requested.",
+      "description": "frontend/src/hooks/useQueries.ts was modified to add useGetLoyaltyPoints, update usePlaceOrder, and update useRedeemPoints signatures",
+      "reason": "The build request explicitly constrains that files under frontend/src/hooks/ must not be modified. This file was modified in the diff.",
       "evidence": [
-        "frontend/src/components/ProfileSetupModal.tsx",
-        "frontend/src/App.tsx"
-      ]
-    },
-    {
-      "description": "UserProfile type with name and email fields stored per-principal in the backend, with getCallerUserProfile, getUserProfile, and saveCallerUserProfile methods.",
-      "reason": "The build request does not request a user profile system with name/email stored on-chain. The display name was to be principal-derived only, not stored separately.",
-      "evidence": [
-        "backend/main.mo",
         "frontend/src/hooks/useQueries.ts"
       ]
     },
     {
-      "description": "Stripe library import in backend/main.mo.",
-      "reason": "The build request specifies Razorpay for payments via frontend JS SDK only. Importing a Stripe library in the Motoko backend was not requested.",
+      "description": "LoyaltyRewardsPage includes a 50-point redemption milestone for a cash discount via redeemPoints mutation",
+      "reason": "The spec only requires a 10-point milestone triggering a congratulatory message. A separate 50-point redemption tier granting a monetary discount was not requested.",
       "evidence": [
-        "backend/main.mo"
+        "frontend/src/pages/LoyaltyRewardsPage.tsx"
       ]
     },
     {
-      "description": "AccessControl and MixinAuthorization with admin/user permission roles gating backend methods.",
-      "reason": "The build request does not specify role-based access control middleware or an admin permission system in the backend. Only Internet Identity authentication gating was requested.",
+      "description": "backend/migration.mo added as a data migration module",
+      "reason": "No migration module was requested in the build spec. This is an extra file not mentioned in any requirement.",
       "evidence": [
-        "backend/main.mo"
-      ]
-    },
-    {
-      "description": "HTTP outcalls import in backend/main.mo.",
-      "reason": "The build request does not request any HTTP outcalls from the backend canister.",
-      "evidence": [
-        "backend/main.mo"
-      ]
-    },
-    {
-      "description": "Blob storage mixin included in backend actor.",
-      "reason": "The build request does not request blob or file storage capabilities in the backend canister.",
-      "evidence": [
-        "backend/main.mo"
+        "backend/migration.mo"
       ]
     }
   ],
-  "confidence": 0.62,
+  "confidence": 0.72,
   "changed_files": [
-    "all_files_summary.json",
     "backend/main.mo",
+    "backend/migration.mo",
     "frontend-file-summaries.txt",
-    "frontend/index.css",
-    "frontend/index.html",
-    "frontend/src/App.tsx",
-    "frontend/src/components/CartDrawer.tsx",
-    "frontend/src/components/Footer.tsx",
-    "frontend/src/components/Hero.tsx",
-    "frontend/src/components/MenuItemCard.tsx",
-    "frontend/src/components/Navbar.tsx",
-    "frontend/src/components/OrderStatusStepper.tsx",
-    "frontend/src/components/ProfileSetupModal.tsx",
-    "frontend/src/components/SpecialOffers.tsx",
-    "frontend/src/contexts/CartContext.tsx",
-    "frontend/src/data/menuData.ts",
-    "frontend/src/hooks/useActor.ts",
-    "frontend/src/hooks/useInternetIdentity.ts",
     "frontend/src/hooks/useQueries.ts",
-    "frontend/src/index.css",
-    "frontend/src/main.tsx",
     "frontend/src/pages/CheckoutPage.tsx",
-    "frontend/src/pages/HomePage.tsx",
     "frontend/src/pages/LoyaltyRewardsPage.tsx",
-    "frontend/src/pages/MenuPage.tsx",
-    "frontend/src/pages/OffersPage.tsx",
-    "frontend/src/pages/OrderSuccessPage.tsx",
-    "frontend/src/pages/OrderTrackingPage.tsx",
-    "frontend/src/pages/TableReservationPage.tsx",
-    "frontend/src/utils/menuImages.ts",
-    "frontend/src/utils/urlParams.ts",
-    "frontend/tailwind.config.js",
     "project_state.json"
   ]
 }

@@ -69,6 +69,9 @@ export interface TransformationInput {
     context: Uint8Array;
     response: http_request_result;
 }
+export interface Cart {
+    items: Array<CartItem>;
+}
 export type StripeSessionStatus = {
     __kind__: "completed";
     completed: {
@@ -85,9 +88,18 @@ export interface StripeConfiguration {
     allowedCountries: Array<string>;
     secretKey: string;
 }
+export interface CartItem {
+    qty: bigint;
+    itemId: string;
+    name: string;
+    price: bigint;
+    serializedAddOns: string;
+}
 export interface UserProfile {
     name: string;
     email: string;
+    address: string;
+    phoneNumber: string;
 }
 export enum UserRole {
     admin = "admin",
@@ -99,22 +111,29 @@ export interface backendInterface {
     assignCallerUserRole(user: Principal, role: UserRole): Promise<void>;
     cancelReservation(reservationId: string): Promise<void>;
     createCheckoutSession(items: Array<ShoppingItem>, successUrl: string, cancelUrl: string): Promise<string>;
+    deleteMenuItem(itemId: string): Promise<void>;
+    getAllOrders(): Promise<Array<Order>>;
+    getAllReservations(): Promise<Array<Reservation>>;
     getCallerUserProfile(): Promise<UserProfile | null>;
     getCallerUserRole(): Promise<UserRole>;
+    getCart(): Promise<Cart | null>;
+    getLoyaltyPoints(phoneNumber: string): Promise<bigint>;
     getMenuItems(): Promise<Array<MenuItem>>;
     getMenuItemsByCategory(category: string): Promise<Array<MenuItem>>;
     getOrdersByUser(userId: Principal): Promise<Array<Order>>;
     getReservationsByUser(userId: Principal): Promise<Array<Reservation>>;
     getStripeSessionStatus(sessionId: string): Promise<StripeSessionStatus>;
-    getUserPoints(userId: Principal): Promise<bigint>;
     getUserProfile(user: Principal): Promise<UserProfile | null>;
     isCallerAdmin(): Promise<boolean>;
     isStripeConfigured(): Promise<boolean>;
     makeReservation(reservation: Reservation): Promise<string>;
-    placeOrder(order: Order): Promise<string>;
-    redeemPoints(points: bigint): Promise<bigint>;
+    placeOrder(order: Order, phoneNumber: string): Promise<string>;
+    redeemPoints(phoneNumber: string, points: bigint): Promise<bigint>;
     saveCallerUserProfile(profile: UserProfile): Promise<void>;
+    setPoints(phoneNumber: string, points: bigint): Promise<void>;
     setStripeConfiguration(config: StripeConfiguration): Promise<void>;
     transform(input: TransformationInput): Promise<TransformationOutput>;
+    updateCart(cart: Cart): Promise<void>;
+    updateMenuItem(item: MenuItem): Promise<void>;
     updateOrderStatus(orderId: string, status: string): Promise<void>;
 }

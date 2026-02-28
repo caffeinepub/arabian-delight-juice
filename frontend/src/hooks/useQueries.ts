@@ -47,13 +47,13 @@ export function usePlaceOrder() {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: async (order: Order) => {
+    mutationFn: async ({ order, phoneNumber }: { order: Order; phoneNumber: string }) => {
       if (!actor) throw new Error('Actor not available');
-      return actor.placeOrder(order);
+      return actor.placeOrder(order, phoneNumber);
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['orders'] });
-      queryClient.invalidateQueries({ queryKey: ['userPoints'] });
+      queryClient.invalidateQueries({ queryKey: ['loyaltyPoints'] });
     },
   });
 }
@@ -73,16 +73,16 @@ export function useOrdersByUser(userId: Principal | undefined) {
 
 // ── Loyalty Points ────────────────────────────────────────────────────────
 
-export function useUserPoints(userId: Principal | undefined) {
+export function useGetLoyaltyPoints(phoneNumber: string) {
   const { actor, isFetching: actorFetching } = useActor();
 
   return useQuery<bigint>({
-    queryKey: ['userPoints', userId?.toString()],
+    queryKey: ['loyaltyPoints', phoneNumber],
     queryFn: async () => {
-      if (!actor || !userId) return BigInt(0);
-      return actor.getUserPoints(userId);
+      if (!actor || !phoneNumber) return BigInt(0);
+      return actor.getLoyaltyPoints(phoneNumber);
     },
-    enabled: !!actor && !actorFetching && !!userId,
+    enabled: !!actor && !actorFetching && phoneNumber.length >= 10,
   });
 }
 
@@ -91,12 +91,12 @@ export function useRedeemPoints() {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: async (points: bigint) => {
+    mutationFn: async ({ phoneNumber, points }: { phoneNumber: string; points: bigint }) => {
       if (!actor) throw new Error('Actor not available');
-      return actor.redeemPoints(points);
+      return actor.redeemPoints(phoneNumber, points);
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['userPoints'] });
+      queryClient.invalidateQueries({ queryKey: ['loyaltyPoints'] });
     },
   });
 }

@@ -1,352 +1,78 @@
 {
   "kind": "implementation_plan",
   "version": "1.0",
-  "title": "Arabian Delight Juice — Full Professional Café Website Frontend",
+  "title": "Checkout Delivery Form, WhatsApp Integration, UPI/COD Payment, and Loyalty Program",
   "requirements": [
     {
       "id": "REQ-1",
-      "summary": "Apply Arabian luxury premium visual theme with deep jewel-toned palette, ornate patterns, elegant typography, and hero section featuring restaurant branding",
+      "summary": "Add Delivery Details form at checkout collecting Full Name, Phone Number, and Area in Korutla with validation",
       "acceptanceCriteria": [
-        "Hero section displays restaurant name, tagline, location, rating, price range, and service type badges",
-        "Gold, maroon/burgundy, and ivory color palette is applied consistently site-wide",
-        "Arabic geometric pattern accents appear in section dividers and decorative elements",
-        "All interactive elements have appropriate hover/focus states with subtle shimmer or glow"
+        "Checkout page shows a 'Delivery Details' section with Name, Phone Number, and Area fields",
+        "Area field shows placeholder hint text with 'Near Gandhi Road, Metpally Road' as examples",
+        "All three fields are required; the Submit button is disabled or shows an error if any field is empty",
+        "Form is visually consistent with the existing Arabian luxury design system (gold/maroon palette)"
       ],
       "file_operations": [
         {
-          "path": "frontend/tailwind.config.js",
+          "path": "frontend/src/pages/CheckoutPage.tsx",
           "operation": "modify",
-          "description": "Extend the theme with Arabian luxury color palette: gold (#C9A84C), maroon/burgundy, warm ivory/cream, near-black backgrounds, and custom animations for shimmer/glow hover effects"
-        },
-        {
-          "path": "frontend/src/index.css",
-          "operation": "modify",
-          "description": "Add global Arabian-themed styles including ornate Arabic geometric pattern CSS classes, elegant serif and display typography using Google Fonts or system fonts, and base layout styles with the deep jewel-toned color scheme"
-        },
-        {
-          "path": "frontend/src/components/Hero.tsx",
-          "operation": "create",
-          "description": "Create a hero section component displaying the generated hero background image from frontend/public/assets/generated/hero-bg.dim_1920x1080.png, restaurant name 'Arabian Delight Juice', tagline 'Every Order in 15 Minutes', location 'Korutla, Telangana', rating '4.2 ⭐ (65 reviews)', price range '₹200–₹400', and service badges (Dine-in, Takeaway, No-contact Delivery) with Arabian luxury styling"
+          "description": "Replace the existing Razorpay payment flow with a Delivery Details form section. Add controlled input fields for Full Name (text), Phone Number (tel), and Area (text with placeholder 'e.g., Near Gandhi Road, Metpally Road'). Implement form validation that disables the Submit button when any field is empty. Style the form using the existing gold/maroon luxury theme classes (card-luxury, gold-shimmer, etc.) to match the rest of the application. Remove or comment out the Razorpay integration code as it will be replaced by WhatsApp order submission."
         }
       ]
     },
     {
       "id": "REQ-2",
-      "summary": "Build sticky top navigation with logo, section links, cart icon with badge, and mobile hamburger menu",
+      "summary": "Wire checkout Submit button to open WhatsApp with pre-filled order message to 8074418521",
       "acceptanceCriteria": [
-        "Navigation is sticky and visible on scroll",
-        "Cart icon shows live item count badge",
-        "All section links scroll to or route to the correct sections/pages",
-        "Hamburger menu appears on mobile viewports"
+        "Clicking Submit opens a WhatsApp chat link (https://wa.me/918074418521?text=...) in a new tab",
+        "The pre-filled message includes: customer name, phone, area, each cart item with quantity and price, subtotal, any applied discount, and the final total",
+        "The message is human-readable and clearly formatted"
       ],
       "file_operations": [
         {
-          "path": "frontend/src/components/Navbar.tsx",
-          "operation": "create",
-          "description": "Create a sticky navigation bar component with restaurant logo/emblem from frontend/public/assets/generated/logo-emblem.dim_256x256.png, navigation links (Home, Menu, Special Offers, Order Tracking, Loyalty Rewards, Table Reservation), a cart icon with live item count badge from cart context, and a hamburger menu for mobile. Include Sign In/Sign Out button using Internet Identity. Navigation must integrate with the authorization component for authenticated state display."
+          "path": "frontend/src/pages/CheckoutPage.tsx",
+          "operation": "modify",
+          "description": "Add a function that constructs a WhatsApp message URL using the delivery form fields (name, phone, area) and cart data from CartContext (items with quantities and prices, subtotal, discount, final total). Format the message body as a human-readable multiline string including all order details. Wire the Submit button onClick handler to open `https://wa.me/918074418521?text=${encodeURIComponent(messageBody)}` in a new browser tab using `window.open(url, '_blank')`. Ensure the message includes line breaks and clear labels for each section (Customer Details, Order Items, Payment Total). Only allow submission if all delivery form fields are filled and validated."
         }
       ]
     },
     {
       "id": "REQ-3",
-      "summary": "Create full interactive menu page with 136+ items across 14 categories, category filters, item cards with photos, prices, and Add to Cart buttons with add-on options",
+      "summary": "Add Payment Method section with UPI QR code display and Cash on Delivery option",
       "acceptanceCriteria": [
-        "All 136+ items are displayed with correct names, numbers, and prices",
-        "Category tab filter switches between all 14 menu categories",
-        "Each card has an 'Add to Cart' button",
-        "Add-on options are selectable on eligible items",
-        "Prices are displayed in ₹ format"
+        "Checkout page has a 'Payment Method' section with two selectable options: 'Pay via UPI' and 'Cash on Delivery'",
+        "Selecting 'Pay via UPI' reveals the UPI QR code image (served from frontend/public/assets/generated/upi-qr.png)",
+        "Selecting 'Cash on Delivery' shows a message such as 'Pay in cash when your order is delivered'",
+        "The chosen payment method label is included in the WhatsApp order message"
       ],
       "file_operations": [
         {
-          "path": "frontend/src/pages/MenuPage.tsx",
-          "operation": "create",
-          "description": "Create a menu page that fetches menu items from the backend using getMenuItems() or getMenuItemsByCategory(category), displays category tab filters for all 14 categories (Fresh Juices, Ice Creams, Milk Shakes, Mojito Mocktails, Special Milkshakes, Special Kunafa Treats, Falooda, Brownies, Specials, Fruit Salads, Veg Starters, Veg Chinese Main, Non-Veg Starters, Non-Veg Chinese), and renders menu item cards with generated food photos from frontend/public/assets/generated/ (menu-juices.dim_600x400.png, menu-icecream.dim_600x400.png, menu-milkshakes.dim_600x400.png, menu-mojitos.dim_600x400.png, menu-kunafa.dim_600x400.png, menu-falooda.dim_600x400.png, menu-brownies.dim_600x400.png, menu-fruitsalad.dim_600x400.png, menu-vegstarters.dim_600x400.png, menu-vegchinese.dim_600x400.png, menu-nonvegstarters.dim_600x400.png, menu-nonvegchinese.dim_600x400.png, menu-specialshakes.dim_600x400.png, menu-specials.dim_600x400.png). Each card displays item name, number, price in ₹, generated photo, and Add to Cart button."
-        },
-        {
-          "path": "frontend/src/components/MenuItemCard.tsx",
-          "operation": "create",
-          "description": "Create a menu item card component displaying item name, item number, price in ₹, generated food photo image, selectable add-on checkboxes for applicable items (+₹30 With Ice Cream, +₹30 With Dry Fruits, +₹40 Extra Malai), and an Add to Cart button that adds the item with selected add-ons to the cart context"
-        },
-        {
-          "path": "frontend/src/hooks/useMenuItems.ts",
-          "operation": "create",
-          "description": "Create a React Query hook to fetch menu items from backend using getMenuItems() and getMenuItemsByCategory(category: string). Handle loading and error states. Cache results appropriately."
-        },
-        {
-          "path": "frontend/src/utils/menuImages.ts",
-          "operation": "create",
-          "description": "Create a utility module mapping menu categories to their corresponding generated food photo filenames: Fresh Juices → menu-juices.dim_600x400.png, Ice Creams → menu-icecream.dim_600x400.png, Milk Shakes → menu-milkshakes.dim_600x400.png, Mojito Mocktails → menu-mojitos.dim_600x400.png, Special Milkshakes → menu-specialshakes.dim_600x400.png, Special Kunafa Treats → menu-kunafa.dim_600x400.png, Falooda → menu-falooda.dim_600x400.png, Brownies → menu-brownies.dim_600x400.png, Specials → menu-specials.dim_600x400.png, Fruit Salads → menu-fruitsalad.dim_600x400.png, Veg Starters → menu-vegstarters.dim_600x400.png, Veg Chinese Main → menu-vegchinese.dim_600x400.png, Non-Veg Starters → menu-nonvegstarters.dim_600x400.png, Non-Veg Chinese → menu-nonvegchinese.dim_600x400.png. Export helper function getCategoryImage(category: string) returning full path /assets/generated/<filename>."
+          "path": "frontend/src/pages/CheckoutPage.tsx",
+          "operation": "modify",
+          "description": "Add a Payment Method section to the checkout form using radio buttons or a toggle component for two options: 'Pay via UPI' and 'Cash on Delivery'. Manage the selected payment method in component state. When 'Pay via UPI' is selected, conditionally render an <img> tag displaying the UPI QR code from the workspace path `frontend/public/assets/generated/upi-qr.dim_400x400.png` (use `/assets/generated/upi-qr.dim_400x400.png` as the src in the browser). When 'Cash on Delivery' is selected, display a message: 'Pay in cash when your order is delivered'. Update the WhatsApp message construction function to append the selected payment method label (either 'Pay via UPI' or 'Cash on Delivery') to the order details. Style the payment method section with luxury theme classes for consistency."
         }
       ]
     },
     {
       "id": "REQ-5",
-      "summary": "Implement frontend shopping cart system with React context, localStorage persistence, and slide-out cart drawer",
+      "summary": "Add Loyalty Program section to checkout for entering phone number, awarding points after order, and showing congratulatory message at 10+ points",
       "acceptanceCriteria": [
-        "Add to Cart button adds items to cart and updates the nav badge count",
-        "Cart drawer slides open from the right showing all items",
-        "Quantity can be increased or decreased; item is removed at 0",
-        "Total amount updates reactively with all add-ons included",
-        "Cart state is restored from localStorage on page reload"
+        "A phone number input is available for the loyalty program (can be the same phone number field in the delivery form)",
+        "After order submission, the frontend calls the backend to add 1 point per juice item ordered",
+        "The frontend then fetches the updated points total and displays it to the user",
+        "If the updated total is 10 or more, a highlighted message reads: 'Congratulations! You've earned a free Arabian Delight Special!'",
+        "The reward message is visually distinct (e.g., gold shimmer or maroon highlight) and clearly visible"
       ],
       "file_operations": [
-        {
-          "path": "frontend/src/contexts/CartContext.tsx",
-          "operation": "create",
-          "description": "Create a CartContext providing cart state and actions: add item with add-ons, update quantity, remove item, clear cart, and calculate total. Persist cart to localStorage on changes and restore on mount. Export useCart hook."
-        },
-        {
-          "path": "frontend/src/components/CartDrawer.tsx",
-          "operation": "create",
-          "description": "Create a slide-out cart drawer component displaying all cart items with name, quantity controls, add-ons, per-item subtotals, and total amount in ₹. Include a Checkout button that navigates authenticated users to checkout or prompts unauthenticated users to sign in. Drawer slides in from the right with smooth animation."
-        },
-        {
-          "path": "frontend/src/App.tsx",
-          "operation": "modify",
-          "description": "Wrap the application with CartContext provider and include the CartDrawer component wired to open/close via cart icon in Navbar"
-        }
-      ]
-    },
-    {
-      "id": "REQ-6",
-      "summary": "Implement user authentication with Internet Identity, display user state in navbar, and gate protected features",
-      "acceptanceCriteria": [
-        "Unauthenticated users see a 'Sign In' button that triggers Internet Identity",
-        "After login, user name/principal is shown in the navbar",
-        "Attempting to place an order or access protected sections while unauthenticated prompts login",
-        "Sign Out clears session and returns to unauthenticated state"
-      ],
-      "file_operations": [
-        {
-          "path": "frontend/src/components/ProfileSetupModal.tsx",
-          "operation": "create",
-          "description": "Create a modal component that appears when an authenticated user has no profile (getCallerUserProfile returns null). Prompt for name and email, then call saveCallerUserProfile(). Use the authorization component's profile setup pattern to prevent modal flash on load. Verify the component's usage instructions before implementing."
-        },
-        {
-          "path": "frontend/src/hooks/useGetCallerUserProfile.ts",
-          "operation": "create",
-          "description": "Create a React Query hook to fetch the current user's profile using getCallerUserProfile(). Follow the authorization component's pattern to prevent profile setup modal flash by properly handling actor dependency and loading states. Return isLoading, isFetched, and profile data."
-        },
-        {
-          "path": "frontend/src/hooks/useSaveCallerUserProfile.ts",
-          "operation": "create",
-          "description": "Create a React Query mutation hook to save the user profile using saveCallerUserProfile(profile). Invalidate the currentUserProfile query on success."
-        }
-      ]
-    },
-    {
-      "id": "REQ-7",
-      "summary": "Integrate Razorpay payment with checkout summary page and success confirmation",
-      "acceptanceCriteria": [
-        "Checkout page shows order summary and total",
-        "'Pay with Razorpay' opens the Razorpay payment modal",
-        "On payment success, an order is stored in the backend with status 'Confirmed'",
-        "User sees a confirmation screen with their order ID"
-      ],
-      "file_operations": [
-        {
-          "path": "frontend/public/index.html",
-          "operation": "modify",
-          "description": "Add Razorpay JavaScript SDK script tag in the head section: <script src=\"https://checkout.razorpay.com/v1/checkout.js\"></script>"
-        },
         {
           "path": "frontend/src/pages/CheckoutPage.tsx",
-          "operation": "create",
-          "description": "Create a checkout page for authenticated users displaying order items from cart context, total amount in ₹, and a 'Pay with Razorpay' button. On button click, initialize Razorpay payment modal with test credentials using window.Razorpay. On payment success callback, call placeOrder() in backend with order data and navigate to order success page."
-        },
-        {
-          "path": "frontend/src/pages/OrderSuccessPage.tsx",
-          "operation": "create",
-          "description": "Create an order success confirmation page displaying the order ID, items ordered, total amount, and a message confirming the order was placed successfully. Include a button to navigate back to the menu or view order tracking."
-        },
-        {
-          "path": "frontend/src/hooks/usePlaceOrder.ts",
-          "operation": "create",
-          "description": "Create a React Query mutation hook to place an order using placeOrder(order). Accept order data with items, totalAmount, and optional tableNumber. Return the generated orderId on success."
-        }
-      ]
-    },
-    {
-      "id": "REQ-9",
-      "summary": "Create Order Tracking page with user's orders and visual status stepper",
-      "acceptanceCriteria": [
-        "Page shows all orders for the logged-in user",
-        "Each order has a status stepper with 4 stages",
-        "Current status stage is visually highlighted",
-        "Order items and total are clearly shown"
-      ],
-      "file_operations": [
-        {
-          "path": "frontend/src/pages/OrderTrackingPage.tsx",
-          "operation": "create",
-          "description": "Create an order tracking page for authenticated users that fetches orders using getOrdersByUser(userId). Display each order with order ID, date/time (format createdAt timestamp), items, total amount in ₹, and a visual status stepper showing stages: Confirmed → Preparing → Ready → Delivered. Highlight the current status stage. Gate access behind authentication."
-        },
-        {
-          "path": "frontend/src/components/OrderStatusStepper.tsx",
-          "operation": "create",
-          "description": "Create a visual stepper component displaying the four order status stages: Confirmed, Preparing, Ready, Delivered. Accept current status as a prop and highlight the active stage with Arabian luxury styling (gold accent, animated glow)."
-        },
-        {
-          "path": "frontend/src/hooks/useOrdersByUser.ts",
-          "operation": "create",
-          "description": "Create a React Query hook to fetch orders for a user using getOrdersByUser(userId). Accept Principal as input. Handle loading and error states."
-        }
-      ]
-    },
-    {
-      "id": "REQ-11",
-      "summary": "Build Loyalty Rewards page showing points balance, progress bar, and redemption button",
-      "acceptanceCriteria": [
-        "Points balance and ₹ value are clearly displayed",
-        "Progress bar shows progress toward 50-point milestone",
-        "'Redeem Points' button is active only when balance ≥ 50",
-        "Redeemed discount is reflected in the cart/checkout total"
-      ],
-      "file_operations": [
-        {
-          "path": "frontend/src/pages/LoyaltyRewardsPage.tsx",
-          "operation": "create",
-          "description": "Create a loyalty rewards page for authenticated users displaying current points balance from getUserPoints(userId), equivalent rupee value (1 point = ₹1), a progress bar toward 50-point redemption milestone, and a 'Redeem Points' button (active only when balance ≥ 50). Display the generated loyalty banner image from frontend/public/assets/generated/loyalty-banner.dim_1200x400.png. On redemption, call redeemPoints(points) and apply the discount to cart total. Gate access behind authentication."
-        },
-        {
-          "path": "frontend/src/hooks/useUserPoints.ts",
-          "operation": "create",
-          "description": "Create a React Query hook to fetch user points using getUserPoints(userId). Accept Principal as input."
-        },
-        {
-          "path": "frontend/src/hooks/useRedeemPoints.ts",
-          "operation": "create",
-          "description": "Create a React Query mutation hook to redeem points using redeemPoints(points). Return the discount amount. Invalidate user points query on success."
-        }
-      ]
-    },
-    {
-      "id": "REQ-13",
-      "summary": "Create Table Reservation page with form, confirmation, and existing reservations list",
-      "acceptanceCriteria": [
-        "All form fields are present and validated before submission",
-        "Time slots span 11:00 AM to 10:00 PM in 30-min increments",
-        "Confirmation is shown after successful submission",
-        "Existing reservations are listed with their status",
-        "Cancel button is available for Pending/Confirmed reservations"
-      ],
-      "file_operations": [
-        {
-          "path": "frontend/src/pages/TableReservationPage.tsx",
-          "operation": "create",
-          "description": "Create a table reservation page for authenticated users with a form collecting: name, phone, date (date picker), time slot (dropdown with 30-min slots from 11:00 AM to 10:00 PM), and party size (1–20). On submission, call makeReservation(reservation) and show confirmation with reservationId. Below the form, display the user's existing reservations from getReservationsByUser(userId) with status and a Cancel button for Pending/Confirmed ones that calls cancelReservation(reservationId). Gate access behind authentication."
-        },
-        {
-          "path": "frontend/src/hooks/useMakeReservation.ts",
-          "operation": "create",
-          "description": "Create a React Query mutation hook to make a reservation using makeReservation(reservation). Return the generated reservationId. Invalidate reservations query on success."
-        },
-        {
-          "path": "frontend/src/hooks/useReservationsByUser.ts",
-          "operation": "create",
-          "description": "Create a React Query hook to fetch reservations for a user using getReservationsByUser(userId). Accept Principal as input."
-        },
-        {
-          "path": "frontend/src/hooks/useCancelReservation.ts",
-          "operation": "create",
-          "description": "Create a React Query mutation hook to cancel a reservation using cancelReservation(reservationId). Invalidate reservations query on success."
-        }
-      ]
-    },
-    {
-      "id": "REQ-14",
-      "summary": "Create Special Offers section on home page and dedicated Offers page with promotional offer cards",
-      "acceptanceCriteria": [
-        "At least 4 offer cards are displayed",
-        "Each card shows title, description, and validity",
-        "'Grab Offer' navigates to the menu with the relevant category filter applied",
-        "Offers section is accessible from the home page and dedicated offers page"
-      ],
-      "file_operations": [
-        {
-          "path": "frontend/src/components/SpecialOffers.tsx",
-          "operation": "create",
-          "description": "Create a special offers component displaying at least 4 hardcoded promotional offer cards: '20% off on all Kunafa items', 'Free Falooda on orders above ₹500', 'Buy 2 Milkshakes Get 1 Free', 'Happy Hours: 11 AM–1 PM — 15% off on all Juices'. Each card includes offer title, description, validity note, and a 'Grab Offer' button that navigates to MenuPage with the relevant category pre-filtered. Display the generated offers banner image from frontend/public/assets/generated/offers-banner.dim_1200x400.png as a decorative header."
-        },
-        {
-          "path": "frontend/src/pages/OffersPage.tsx",
-          "operation": "create",
-          "description": "Create a dedicated offers page that displays the SpecialOffers component in a full-page layout with Arabian luxury styling"
-        }
-      ]
-    },
-    {
-      "id": "REQ-15",
-      "summary": "Add footer with Instagram links, business info, hours, services, tagline, and quick navigation",
-      "acceptanceCriteria": [
-        "Both Instagram handles are clickable links pointing to their respective Instagram profile URLs",
-        "Location, hours, and service types are displayed",
-        "Tagline is visible in the footer",
-        "Quick navigation links work correctly"
-      ],
-      "file_operations": [
-        {
-          "path": "frontend/src/components/Footer.tsx",
-          "operation": "create",
-          "description": "Create a footer component with Instagram links to https://instagram.com/arabiandelightjuice and https://instagram.com/rahil_yafai_muzammil, business location 'Korutla, Telangana, India', opening hours 'Opens 11 AM', service options (Dine-in, Takeaway, No-contact Delivery), tagline 'Every Order in 15 Minutes', and quick navigation links to Home, Menu, Special Offers, Order Tracking, Loyalty Rewards, Table Reservation. Style with Arabian luxury theme."
-        }
-      ]
-    },
-    {
-      "id": "REQ-16",
-      "summary": "Set up application routing with all pages and wire components into the app",
-      "acceptanceCriteria": [
-        "All pages are accessible via correct routes",
-        "Navigation links correctly route to pages",
-        "Protected routes require authentication",
-        "Hero and special offers sections appear on home page"
-      ],
-      "file_operations": [
-        {
-          "path": "frontend/src/routes/__root.tsx",
           "operation": "modify",
-          "description": "Update the root route to include Navbar and Footer components around the Outlet, ensuring they appear on all pages"
+          "description": "After the WhatsApp link is opened and the order is considered submitted, count the number of juice items in the cart (items with category matching 'Fresh Juices', 'Special Juices', or similar). Call the backend method `placeOrder(order, phoneNumber)` with the constructed order object and the phone number from the delivery form. This backend call will automatically award loyalty points (1 per juice). Then, immediately fetch the updated loyalty points balance using `getLoyaltyPoints(phoneNumber)`. Display the updated points total to the user in a toast notification or inline message. If the returned points total is 10 or greater, display a prominent congratulatory message: 'Congratulations! You've earned a free Arabian Delight Special!' styled with the gold-shimmer class and/or a maroon background to make it visually distinct and celebratory. Ensure the message is clearly visible and does not block the UI."
         },
         {
-          "path": "frontend/src/routes/index.tsx",
+          "path": "frontend/src/hooks/useQueries.ts",
           "operation": "modify",
-          "description": "Modify the home/index route to display the Hero component and SpecialOffers component as the main landing page content"
-        },
-        {
-          "path": "frontend/src/routes/menu.tsx",
-          "operation": "create",
-          "description": "Create a route for /menu rendering MenuPage"
-        },
-        {
-          "path": "frontend/src/routes/offers.tsx",
-          "operation": "create",
-          "description": "Create a route for /offers rendering OffersPage"
-        },
-        {
-          "path": "frontend/src/routes/order-tracking.tsx",
-          "operation": "create",
-          "description": "Create a route for /order-tracking rendering OrderTrackingPage. Add authentication guard that redirects to home if user is not authenticated."
-        },
-        {
-          "path": "frontend/src/routes/loyalty-rewards.tsx",
-          "operation": "create",
-          "description": "Create a route for /loyalty-rewards rendering LoyaltyRewardsPage. Add authentication guard that redirects to home if user is not authenticated."
-        },
-        {
-          "path": "frontend/src/routes/table-reservation.tsx",
-          "operation": "create",
-          "description": "Create a route for /table-reservation rendering TableReservationPage. Add authentication guard that redirects to home if user is not authenticated."
-        },
-        {
-          "path": "frontend/src/routes/checkout.tsx",
-          "operation": "create",
-          "description": "Create a route for /checkout rendering CheckoutPage. Add authentication guard that redirects to home if user is not authenticated."
-        },
-        {
-          "path": "frontend/src/routes/order-success.tsx",
-          "operation": "create",
-          "description": "Create a route for /order-success rendering OrderSuccessPage. Add authentication guard that redirects to home if user is not authenticated."
+          "description": "Verify that the existing `useGetLoyaltyPoints` hook is present and functional. If it does not exist, add a React Query hook `useGetLoyaltyPoints(phoneNumber: string)` that calls `actor.getLoyaltyPoints(phoneNumber)` and returns the points balance as a bigint. Ensure the hook is exported so it can be imported in CheckoutPage."
         }
       ]
     }

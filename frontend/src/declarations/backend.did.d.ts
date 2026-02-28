@@ -11,6 +11,14 @@ import type { IDL } from '@icp-sdk/core/candid';
 import type { Principal } from '@icp-sdk/core/principal';
 
 export interface AddOn { 'name' : string, 'extraPrice' : bigint }
+export interface Cart { 'items' : Array<CartItem> }
+export interface CartItem {
+  'qty' : bigint,
+  'itemId' : string,
+  'name' : string,
+  'price' : bigint,
+  'serializedAddOns' : string,
+}
 export interface MenuItem {
   'id' : string,
   'name' : string,
@@ -68,7 +76,12 @@ export interface TransformationOutput {
   'body' : Uint8Array,
   'headers' : Array<http_header>,
 }
-export interface UserProfile { 'name' : string, 'email' : string }
+export interface UserProfile {
+  'name' : string,
+  'email' : string,
+  'address' : string,
+  'phoneNumber' : string,
+}
 export type UserRole = { 'admin' : null } |
   { 'user' : null } |
   { 'guest' : null };
@@ -113,23 +126,30 @@ export interface _SERVICE {
     [Array<ShoppingItem>, string, string],
     string
   >,
+  'deleteMenuItem' : ActorMethod<[string], undefined>,
+  'getAllOrders' : ActorMethod<[], Array<Order>>,
+  'getAllReservations' : ActorMethod<[], Array<Reservation>>,
   'getCallerUserProfile' : ActorMethod<[], [] | [UserProfile]>,
   'getCallerUserRole' : ActorMethod<[], UserRole>,
+  'getCart' : ActorMethod<[], [] | [Cart]>,
+  'getLoyaltyPoints' : ActorMethod<[string], bigint>,
   'getMenuItems' : ActorMethod<[], Array<MenuItem>>,
   'getMenuItemsByCategory' : ActorMethod<[string], Array<MenuItem>>,
   'getOrdersByUser' : ActorMethod<[Principal], Array<Order>>,
   'getReservationsByUser' : ActorMethod<[Principal], Array<Reservation>>,
   'getStripeSessionStatus' : ActorMethod<[string], StripeSessionStatus>,
-  'getUserPoints' : ActorMethod<[Principal], bigint>,
   'getUserProfile' : ActorMethod<[Principal], [] | [UserProfile]>,
   'isCallerAdmin' : ActorMethod<[], boolean>,
   'isStripeConfigured' : ActorMethod<[], boolean>,
   'makeReservation' : ActorMethod<[Reservation], string>,
-  'placeOrder' : ActorMethod<[Order], string>,
-  'redeemPoints' : ActorMethod<[bigint], bigint>,
+  'placeOrder' : ActorMethod<[Order, string], string>,
+  'redeemPoints' : ActorMethod<[string, bigint], bigint>,
   'saveCallerUserProfile' : ActorMethod<[UserProfile], undefined>,
+  'setPoints' : ActorMethod<[string, bigint], undefined>,
   'setStripeConfiguration' : ActorMethod<[StripeConfiguration], undefined>,
   'transform' : ActorMethod<[TransformationInput], TransformationOutput>,
+  'updateCart' : ActorMethod<[Cart], undefined>,
+  'updateMenuItem' : ActorMethod<[MenuItem], undefined>,
   'updateOrderStatus' : ActorMethod<[string, string], undefined>,
 }
 export declare const idlService: IDL.ServiceClass;

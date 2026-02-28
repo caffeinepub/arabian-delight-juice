@@ -18,7 +18,12 @@ export default function ProfileSetupModal({ open }: ProfileSetupModalProps) {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!name.trim()) return;
-    await saveProfile.mutateAsync({ name: name.trim(), email: email.trim() });
+    await saveProfile.mutateAsync({
+      name: name.trim(),
+      email: email.trim(),
+      phoneNumber: '',
+      address: '',
+    });
   };
 
   return (
